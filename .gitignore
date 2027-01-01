@@ -1,0 +1,32 @@
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.idx
+*.ilg
+*.ind
+*.lof
+*.log
+*.lot
+*.nav
+*.out
+*.snm
+*.synctex.gz
+*.synctex(busy)
+*.toc
+*.xdv
+*.dvi
+*.ps
+*.run.xml
+*.bcf
+*-blx.bib
+
+# OS / Editor files
+.DS_Store
+**/.DS_Store
+Thumbs.db
+.vscode/
+*.swp
+*.swo
