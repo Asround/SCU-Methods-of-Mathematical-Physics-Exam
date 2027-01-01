@@ -58,3 +58,7 @@ cd solutions && latexmk -xelatex 数物试卷解析.tex
 - 博客分享页：[数学物理方法试卷及解析 - Asround](https://asround-blog.pages.dev/paper-of-methods-of-mathmatical-physics/)
 - 试卷模板参考：[如何用 LaTeX 出数学卷子？ - 知乎](https://www.zhihu.com/question/402111484)
 - 解析模板：[`exam-zh`](https://github.com/stone-zeng/exam-zh)
+
+## 许可协议
+
+本项目采用 [CC BY-SA 4.0](LICENSE)（知识共享署名-相同方式共享 4.0 国际许可协议）开源。
