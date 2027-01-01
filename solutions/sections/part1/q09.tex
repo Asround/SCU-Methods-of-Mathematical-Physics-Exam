@@ -1,0 +1,148 @@
+% 9 -------------------------------------------------------------------------------
+
+\newpage
+\noindent \textcolor[RGB]{153,76,0}{9.(12分)用积分变换法求解下列定解问题:}
+\begin{equation}
+  \color[RGB]{153,76,0}
+    \begin{aligned}
+		(1):\;
+        \begin{cases}
+			u_{tt}-a^2u_{xx}=f(x,t),\,(-\infty<x<+\infty,\,t>0)
+			\\
+			u(x,0)=\varphi(x),\;u_t(x,0)=\psi(t)
+		\end{cases}
+		\notag
+    \end{aligned} 
+\end{equation}
+解:
+
+\noindent 将该一般强迫振动问题拆分为两个问题(纯强迫振动问题和自由振动问题):
+\begin{equation}
+  (\mathrm{I})\;
+  \begin{aligned}
+    \begin{cases}
+      u_{tt}-a^2u_{xx}=0 \qquad & (1)
+      \\
+      u(x,0)=\varphi(x),\;u_t(x,0)=\psi(t) & (2)
+    \end{cases}
+    \qquad \qquad 
+    (\mathrm{II})\;
+      \begin{cases}
+        u_{tt}-a^2u_{xx}=f(x,t) \quad & (1)
+        \\
+        u(x,0)=0,\;u_t(x,0)=0 &(2)
+      \end{cases}
+    \notag
+  \end{aligned}
+\end{equation}
+
+% 以下内容由ChatGpt识别ppt内容生成, 我做了部分修改
+\noindent 对$(\mathrm{I})$的方程和初始条件关于 $x$ 作 Fourier 变换，并设
+$\mathcal{F}[u(x,t)] = \hat{u}(\omega, t)$，则
+\[
+\begin{cases}
+\hat{u}_{tt}(\omega, t) = -a^2 \omega^2 \hat{u}(\omega, t) \\
+\hat{u}(\omega, 0) = \hat{\varphi}(\omega), \quad 
+\hat{u}_t(\omega, 0) = \hat{\psi}(\omega)
+\end{cases}
+\]
+由此得到：
+\[
+\hat{u_1}(\omega, t) = \hat{\varphi}(\omega) \cos(\omega a t) 
++ \frac{\hat{\psi}(\omega)}{\omega a} \sin(\omega a t)
+\]
+
+\noindent 利用位移性：
+\[
+\mathcal{F}^{-1}\left[\hat{\varphi}(\omega) \cos(\omega a t)\right] = 
+\frac{1}{2} \mathcal{F}^{-1}\left[\hat{\varphi}(\omega) 
+\left(\mathrm{e}^{i\omega a t} + \mathrm{e}^{-i\omega a t}\right)\right] = 
+\frac{\varphi(x+at) + \varphi(x-at)}{2}
+\]
+
+\noindent 而
+\[
+\mathcal{F}^{-1}\left[\frac{\sin(\omega a t)}{\omega a}\right] = 
+\frac{1}{2a} \mathcal{F}^{-1}\left[\frac{2 \sin(at\omega)}{\omega}\right] = 
+\frac{1}{2a} H(a t - |x|)
+\]
+由卷积定理
+\begin{align}
+  \mathcal{F}^{-1}\left[\frac{\hat{\psi}(\omega)}{\omega a} \sin(\omega a t)\right] & = \frac{1}{2a} \psi(x) * H(at - |x|)=
+  \frac{1}{2a} \int_{-\infty}^{\infty} \psi(\xi) H(at - |x-\xi|) \, \mathrm{d}\xi = 
+  \frac{1}{2a} \int_{x-at}^{x+at} \psi(\xi) \, \mathrm{d}\xi
+  \notag
+\end{align}
+\noindent 因此
+\[
+u_1(x,t) = \mathcal{F}^{-1}\left[\hat{\varphi}(\omega) \cos(\omega a t) 
++ \frac{\hat{\psi}(\omega)}{\omega a} \sin(\omega a t)\right]
+\]
+可得
+\[
+u_1(x,t) = \frac{\varphi(x+at) + \varphi(x-at)}{2} + 
+\frac{1}{2a} \int_{x-at}^{x+at} \psi(\xi) \, \mathrm{d}\xi
+\]
+% 以上内容由ChatGpt识别ppt内容生成, 我做了部分修改
+
+\noindent 对$(\mathrm{II})$使用齐次化原理, 借助$(\mathrm{I}$)的求解结果, 易得:
+\[
+  u_2(x,t) =\frac{1}{2a} \int_0^t  \int_{x-a(t-\tau)}^{x+a(t-\tau)} f(\xi,\tau) \, \mathrm{d}\xi \, \mathrm{d}\tau
+\]
+\noindent 则由叠加定理, 原问题的解为:
+\[
+  u(x,t) = u_1(x,t) + u_2(x,t) = \frac{\varphi(x+at) + \varphi(x-at)}{2} + 
+  \frac{1}{2a} \int_{x-at}^{x+at} \psi(\xi) \, \mathrm{d}\xi
+  +
+  \frac{1}{2a} \int_0^t  \int_{x-a(t-\tau)}^{x+a(t-\tau)} f(\xi,\tau) \, \mathrm{d}\xi \, \mathrm{d}\tau
+\]
+\textcolor{blue}{注: 不限制解法的话, 本题还可以使用行波法求解}
+
+\newpage
+\begin{equation}
+  \color[RGB]{153,76,0}
+    \begin{aligned}
+		(2):\;
+		\begin{cases}
+			u_t=a^2u_{xx},\,(x>0,\,t>0)
+			\\
+			u_x(0,t)=C,\;(\text{C为常数})
+			\\
+			u(x,0)=0
+		\end{cases}
+		\notag
+    \end{aligned} 
+\end{equation}
+\noindent 解：设 $\mathscr{L}[u(x,t)] = \tilde{u}(x,s)$，对方程 (1) 和边界条件 (2) 关于 $t$ 作拉普拉斯变换，得
+\[
+\begin{cases}
+\tilde{u}_{xx}(x,s) - \frac{s}{a^2} \tilde{u}(x,s) = 0, \quad (4) \\
+\tilde{u}_x(0,s) = \mathscr{L}[C] = \frac{C}{s}, \quad (5)
+\end{cases}
+\]
+容易解出 (4) 的通解为：
+\[
+\tilde{u}(x,s) = A \mathrm{e}^{\frac{\sqrt{s}}{a} x} + B \mathrm{e}^{-\frac{\sqrt{s}}{a} x}
+\]
+
+\noindent 因为 $\operatorname{Re} \sqrt{s} > 0$，考虑到 $x \to +\infty$ 的自然边界条件，不妨令 $A = 0$；即
+\[
+\tilde{u}(x,s) = B \mathrm{e}^{-\frac{\sqrt{s}}{a} x}
+\]
+
+\noindent 由 (5)，有
+\[
+\tilde{u}_x(x,s) = -B \frac{\sqrt{s}}{a} \mathrm{e}^{-\frac{\sqrt{s}}{a} x} \quad \text{且} \quad
+\tilde{u}_x(0,s) = -B \frac{\sqrt{s}}{a} = \frac{C}{s}
+\]
+
+\noindent 因此，
+\[
+B = -\frac{aC}{s\sqrt{s}}, \quad \tilde{u}(x,s) = -\frac{aC}{s\sqrt{s}} \mathrm{e}^{-\frac{\sqrt{s}}{a} x}
+\]
+
+\noindent 做Laplace逆变换，并考虑到积分性
+\[
+u(x,t) = \mathscr{L}^{-1}[\tilde{u}(x,s)] = -\frac{aC}{\sqrt{\pi}} \int_0^t \frac{1}{\sqrt{\tau}} \mathrm{e}^{-\frac{x^2}{4a^2 \tau}} \mathrm{d}\tau
+\]
+

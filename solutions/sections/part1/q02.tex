@@ -1,0 +1,91 @@
+% 2 -------------------------------------------------------------------------------
+\vspace*{12pt}
+\noindent \textcolor[RGB]{153,76,0}{2.(14分)解方程和方程组:}
+
+\textcolor[RGB]{153,76,0}{(1) $z^2+9i=4iz+4$}
+\vspace*{12pt}
+
+\noindent 解:
+\noindent 移项配方得:
+\begin{equation}
+  \begin{aligned}
+    (z-2i)^2=-9i
+    \notag
+  \end{aligned}
+\end{equation}
+于是:
+\begin{equation}
+  \begin{aligned}
+    (z-2i) & =\sqrt{-9i}
+             = 9[\mathrm{e}^{(-\frac{\pi}{2}+2k\pi)i}]^{\frac{1}{2}}\quad(k=0,1) \\
+           & = 3\mathrm{e}^{(-\frac{\pi}{4}+k\pi)i}
+             = \pm (\frac{3}{2}\sqrt{2}-\frac{3}{2}\sqrt{2})i
+             \notag
+    \notag
+  \end{aligned}
+\end{equation}
+故原方程的解集为:
+\begin{equation}
+  \begin{aligned}
+    z_1=2i+ (\frac{3}{2}\sqrt{2}-\frac{3}{2}\sqrt{2})i= \frac{3}{2}\sqrt{2}+(2-\frac{3}{2}\sqrt{2})i\\
+    z_2=2i- (\frac{3}{2}\sqrt{2}-\frac{3}{2}\sqrt{2})i=-\frac{3}{2}\sqrt{2}+(2+\frac{3}{2}\sqrt{2})i
+    \notag
+  \end{aligned}
+\end{equation}
+
+\newpage
+
+\textcolor[RGB]{153,76,0}{(2) $(1+\overline{z})^3=(1-\overline{z})^3$}
+\vspace*{12pt}
+
+\noindent 解:
+
+\noindent 显然$z=1$不是方程的解, 所以:
+\begin{equation}
+  \begin{aligned}
+    (\frac{1+z}{1-z})^3=1\;\; \Rightarrow\;\; \frac{1+z}{1-z}=\sqrt[3]{1} = (\mathrm{e}^{2k\pi i})^{\frac{1}{3}}=\mathrm{e}^{\frac{2k\pi }{3}i}
+    \quad(k=0,1,2)
+    \notag
+  \end{aligned}
+\end{equation}
+令$\displaystyle \mathrm{w}=\frac{1+z}{1-z}=\mathrm{e}^{\frac{2k \pi}{3}i}$
+
+\noindent 则 $ z=\frac{\mathrm{w}-1}{\mathrm{w}+1}=\frac{\mathrm{e}^{\frac{2k \pi}{3}i}-1}{\mathrm{e}^{\frac{2k \pi}{3}i}+1} =  
+\frac{ \mathrm{e}^{\frac{k \pi}{3}i} - \mathrm{e}^{-\frac{k \pi}{3}i} } {\mathrm{e}^{\frac{k \pi}{3}i} + \mathrm{e}^{-\frac{k \pi}{3}i}} 
+= i\tan{\frac{k\pi}{3}}\quad (k=0,1,2,\dots)$
+
+\begin{equation}\textcolor[RGB]{153,76,0}{(3)}
+    \begin{aligned}
+        \begin{cases}
+          \color[RGB]{153,76,0}
+			y''-2y'+2y=2\mathrm{e}^t\cos{t},\;t>0
+			\\
+      \color[RGB]{153,76,0}
+			y(0)=a,\;y'(0)=b
+		\end{cases} \qquad \quad \qquad \qquad \qquad \qquad 
+		\qquad \qquad \qquad \qquad \qquad \qquad \qquad \;
+		\notag
+    \end{aligned} 
+\end{equation}
+
+\noindent 解:
+\noindent 设$\mathscr{L}[y(t)]=Y(s)$, 对方程两边做拉氏变换,得:
+\begin{equation}
+  \begin{aligned}
+     & [s^2Y(s)-sa-b]-2[sY(s)-a]+2Y(s) = 2\cdot \frac{s-1}{(s-1)^2+1}
+    \\
+    \Rightarrow & \quad [(s-1)^2+1]Y(s)=\frac{2(s-1)}{(s-1)^2+1}+a(s-1)+b-a
+    \\
+    \Rightarrow &  \quad Y(s)=\frac{2(s-1)}{[(s-1)^2+1]^2}+a\cdot \frac{s-1}{(s-1)^2+1}+(b-a)\cdot \frac{1}{(s-1)^2+1}
+    \notag  
+  \end{aligned}
+\end{equation}
+其中,\;$\frac{2(s-1)}{[(s-1)^2+1]^2}=-\frac{\mathrm{d}}{\mathrm{d}s}\frac{1}{(s-1)^2+1}$
+\begin{equation}
+  \begin{aligned}
+    \therefore \;y(t) & =\mathrm{e}^t[-(-t)\sin t + a\cos t +(b-a)\sin t]\\
+                    & =[t\sin t +a\cos t+(b-a)\sin t]\mathrm{e}^t
+                    \notag
+  \end{aligned}
+\end{equation}
+

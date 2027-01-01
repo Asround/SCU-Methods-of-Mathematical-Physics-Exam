@@ -1,0 +1,142 @@
+% 4 -------------------------------------------------------------------------------
+\vspace*{12pt}
+\noindent \textcolor[RGB]{153,76,0}{4.计算下列积分(解题过程中使用的引理无需证明,但需要指出其名称):}
+\vspace*{4pt}
+
+\textcolor[RGB]{153,76,0}{(1)$\displaystyle \oint_{|z|=3}\dfrac{\overline{z} \mathrm{e}^z \sin{z}}{z^2-z}\,\mathrm{d}z$}
+\vspace*{8pt}
+
+\noindent 解:
+\begin{equation}
+  \begin{aligned}
+    \oint_{|z|=3}\dfrac{(\overline{z})^2 \mathrm{e}^z \sin{z}}{z-1}\,\mathrm{d}z = 
+    \oint_{|z|=3}\dfrac{(z\cdot\overline{z}) \mathrm{e}^z \sin{z}}{z(z-1)}\,\mathrm{d}z =
+    \oint_{|z|=3}\dfrac{|z|^2 \mathrm{e}^z \sin{z}}{z(z-1)}\,\mathrm{d}z =
+    \oint_{|z|=3}9\dfrac{ \mathrm{e}^z \sin{z}}{z(z-1)}\,\mathrm{d}z
+    \notag
+  \end{aligned}
+\end{equation}
+对函数$f(z)=9\dfrac{ \mathrm{e}^z \sin{z}}{z(z-1)}$, 有一阶奇点$z=1$和可去奇点$z=0$.
+\begin{equation}
+  \begin{aligned}
+    \because & \; \mathrm{Res}[f(z),1] = 9\cdot \dfrac{ \mathrm{e}^z \sin{z}}{z\cdot 1}\bigg|_{z=1} = 9\mathrm{e}\sin 1
+    \\
+    \therefore & \; \oint_{|z|=3}\dfrac{(\overline{z})^2 \mathrm{e}^z \sin{z}}{z-1}\mathrm{d}z =
+    \oint_{|z|=3}f(z)\,\mathrm{d}z = 
+    2\pi i \mathrm{Res}[f(z),1] = 18\mathrm{e}\sin 1 \cdot i
+    \notag
+  \end{aligned}
+\end{equation}
+
+
+\textcolor[RGB]{153,76,0}{(2)$\displaystyle \oint_{|z|=1} \dfrac{\mathrm{sh}{z}}{\mathrm{e}^z+1}\mathrm{d}z$}
+\vspace*{8pt}
+
+\noindent 解:
+
+\noindent 被积函数的奇点为$z_k = (2k+1)\pi i,\;(k\in\mathbb{Z})$, 显然均在围线外, 故积分值为0
+\newpage
+
+\textcolor[RGB]{153,76,0}{(3)$\displaystyle \int_{C} (x+iy^3)\mathrm{d}z$,\;$C$为沿$x=y^2$从$1+i$到$1-i$的曲线段.}
+\vspace*{8pt}
+
+\noindent 解:
+
+\noindent 抛物线的参数方程为:$\,z=y^2+iy,\;-1 \leq y \leq 1$
+\begin{equation}
+  \begin{aligned}
+    \int_{C} (x+iy^3)\mathrm{d}z & = \int_1^{-1} (y^2 + iy^3)(2y+i)\,\mathrm{d}y
+    = -\int_{-1}^1 [ y^3 + i ( 2y^4 + y^2 ) ]\,\mathrm{d}y
+    \\
+    & = -\Big[ 0 + i \big( \frac{4}{5} + \frac{2}{3} \big) \Big] = -\frac{22}{15}i 
+    \notag
+  \end{aligned}
+\end{equation}
+
+
+\textcolor[RGB]{153,76,0}{(4)$\displaystyle \int_0^{2\pi} \dfrac{1-p^2}{1-2p \cos{\theta}+p^2} \mathrm{d}\theta$,\;$0<|p|<1$}
+\vspace*{8pt}
+
+\noindent 解:
+
+\noindent 令$z=\mathrm{e}^{i\theta}$, 则$\cos\theta=\frac{z+z^{-1}}{2},\,\mathrm{d}\theta=\frac{\mathrm{d}z}{iz}$
+\begin{equation}
+  \begin{aligned}
+    I & =\oint_{|z|=1}\frac{1-p^2}{ 1-p(z+z^{-1})+p^2 } \frac{\mathrm{d}z}{iz} =
+    \frac{1-p^2}{i}\oint_{|z|=1}\frac{\mathrm{d}z}{(z-p)(1-pz)} \qquad \qquad
+    \\
+    & = \frac{1-p^2}{i}\cdot 2\pi i \cdot \mathrm{Res}\Big[\frac{1}{(z-p)(1-pz)},p\Big]=
+    2(1-p^2)\pi\cdot \frac{1}{1-pz}\bigg|_{z=p} = 2\pi \qquad \qquad
+    \notag
+  \end{aligned}
+\end{equation}
+即$\int_0^{2\pi} \dfrac{1-p^2}{1-2p \cos{\theta}+p^2} \mathrm{d}\theta =2\pi,\;0<|p|<1$
+\vspace*{12pt}
+
+
+\vspace*{12pt}
+\textcolor[RGB]{153,76,0}{(5)$\displaystyle \int_{0}^{+\infty} \dfrac{\sin^2{x}}{x^2}\mathrm{d}x$}
+\vspace*{12pt}
+\begin{equation}
+  I = \int_0^{+\infty}\frac{\sin^2x}{x^2}\,\mathrm{d}x =
+  \frac{1}{4}\int_{-\infty}^{+\infty} \frac{1-\cos{2x}}{x^2}\,\mathrm{d}x = 
+  \frac{1}{4}\mathrm{Re}\Big[\int_{-\infty}^{+\infty} \frac{1-\mathrm{e}^{2ix}}{x^2}\,\mathrm{d}x\Big]
+  \triangleq \frac{1}{4}\mathrm{Re}[I_0]  
+  \notag
+\end{equation}
+设$F(z) = \frac{1-\mathrm{e}^{2iz}}{z^2}$, 构造如图围道:
+\begin{figure}[htbp]
+  \centering
+  % \flushright
+  \includegraphics[width = 6cm]{4(4)围道.png}
+\end{figure}
+
+\noindent 取极限:$\rho\to+\infty,\,r\to 0^+$,则对于闭合围线$C$的积分可以表示为:
+\begin{equation}
+  \oint_C F(z)\,\mathrm{d}z = \int_{-\infty}^{+\infty}F(x)\,\mathrm{d}x + 
+  \lim_{\rho\to+\infty}\int_{\Gamma_\rho}F(z)\,\mathrm{d}z -
+  \lim_{r\to 0^+} \int_{\gamma_r^-} F(z)\,\mathrm{d}z =
+  2\pi i \sum\mathrm{Res}[F(z),z_k]
+  \notag
+\end{equation}
+\newpage
+
+\noindent 记$I_1 = \lim_{\rho\to+\infty}\int_{\Gamma_\rho}F(z)\,\mathrm{d}z 
+,\; I_2 = \lim_{r\to 0^+} \int_{\gamma_r} F(z)\,\mathrm{d}z $
+
+\noindent 对$I_1\;$:
+\begin{equation}
+  \begin{aligned}
+     I_1 & = \lim_{\rho\to+\infty}\int_{\Gamma_\rho} \frac{1}{z^2} \,\mathrm{d}z 
+        + \lim_{\rho\to+\infty}\int_{\Gamma_\rho} \frac{\mathrm{e}^{2iz}}{z^2} \,\mathrm{d}z
+        \\
+    &\because\; \lim_{z\to\infty}(z\cdot \frac{1}{z^2})=0, 
+    \text{由大圆弧引理,有}\lim_{\rho\to+\infty}\int_{\Gamma_\rho} \frac{1}{z^2} \,\mathrm{d}z =0
+    \\
+    &\because\; \lim_{z\to\infty}(\frac{1}{z})=0, \omega=2>0,
+    \text{由约当引理,有}\lim_{\rho\to+\infty}\int_{\Gamma_\rho} \frac{\mathrm{e}^{2iz}}{z^2} \,\mathrm{d}z=0
+    \\
+    & \therefore I_1=0+0=0
+    \notag
+  \end{aligned}
+\end{equation}
+对$I_2\;$:
+\begin{equation}
+  \begin{aligned}
+    & \because\; \lim_{z\to 0}zF(z)=\lim_{z\to 0}\frac{1-\mathrm{e}^{2iz}}{z}=-2i
+    \\
+    & \therefore\; \text{由小圆弧引理,有}I_2=\pi i \lim_{z\to 0}zF(z)=2\pi
+    \notag
+  \end{aligned}
+\end{equation}
+并且, 易知$F(z)$在围线内不存在奇点, 故留数和为0
+\begin{equation}
+  \begin{aligned}
+    & \therefore\; I_0 = \int_{-\infty}^{+\infty}F(x)\,\mathrm{d}x =
+    0 - I_1 + I_2 = 2\pi
+    \\
+    & \therefore\; I = \frac{1}{4}\mathrm{Re}[I_0] =\frac{\pi}{2}
+    \notag
+  \end{aligned}
+\end{equation}
+

@@ -1,0 +1,48 @@
+%--------------------------------------------- 7 ----------------------------------------------------
+\noindent \textcolor[RGB]{153,76,0}{ 7.把如下函数在以$\displaystyle z_0=0$为圆心的各解析圆或圆环内展开成幂级数,并指出收敛范围:
+}
+\begin{equation}
+  \color[RGB]{153,76,0}
+	f(z)=
+    \begin{aligned}
+        \dfrac{z}{1+z} \cdot \mathrm{e}^{\frac{1}{z}}
+		\notag
+    \end{aligned} 
+\end{equation}
+\noindent 解：
+
+\( f(z) \) 在复平面上有两个奇点为 \( z_1 = 0 \) 与 \( z_2 = -1 \)。以 \( z = 0 \) 为圆心且经过奇点的圆周将复平面分成两个不同的解析圆环：\( 0 < |z| < 1 \) 和 \( 1 < |z| < +\infty \)。
+
+
+\noindent $\bullet \quad 0 < |z| < 1, \quad f(z) = z \sum_{k=0}^{+\infty} (-1)^k z^k \sum_{m=0}^{+\infty} \frac{z^{-m}}{m!} = z \sum_{k=0}^{+\infty} \sum_{m=0}^{+\infty} (-1)^k \cdot \frac{z^{k-m}}{m!}$
+
+
+
+当 \( k - m = n \geq 0 \Rightarrow m = k - n \geq 0 \Rightarrow k \geq n \)，那么
+\[
+\sum_{k=0}^{+\infty} \sum_{m=0}^{+\infty} (-1)^k \cdot \frac{z^{k-m}}{m!} = \sum_{n=0}^{\infty} \sum_{k=n}^{+\infty} (-1)^k \cdot \frac{z^{n+1}}{(k-n)!}
+\]
+
+当 \( k - m = -n < 0 \Rightarrow m = k + n \geq 0 \Rightarrow k \geq -n \)，那么
+\[
+\sum_{k=0}^{+\infty} \sum_{m=0}^{+\infty} (-1)^k \cdot \frac{z^{k-m}}{m!} = \sum_{n=0}^{\infty} \sum_{k=-n}^{+\infty} (-1)^k \cdot \frac{z^{-n+1}}{(k+n)!}
+\]
+
+将上面两种情况加起来，并且做指标变换有：
+\[
+\sum_{n=0}^{\infty}\sum_{k=n}^{\infty} (-1)^k \cdot \frac{z^{n+1}}{(k-n)!} + \sum_{n=0}^{\infty}\sum_{k=-n}^{\infty} (-1)^k \cdot \frac{z^{-n+1}}{(k+n)!} 
+= \sum_{n=1}^{\infty}\sum_{k=n-1}^{\infty} (-1)^k \cdot \frac{z^{n}}{(k-n+1)!} + \sum_{n=-1}^{\infty}\sum_{k=-n-1}^{\infty} (-1)^k \cdot \frac{z^{-n}}{(k+n+1)!}
+\]
+
+\noindent$
+\bullet \quad 1 < |z| < +\infty, \quad f(z) = \frac{1}{1+\frac{1}{z}} \cdot \mathrm{e}^{\frac{1}{z}} = \sum_{k=0}^{+\infty} (-1)^k z^{-k} \sum_{m=0}^{+\infty} \frac{z^{-m}}{m!} 
+= \sum_{k=0}^{+\infty} \sum_{m=0}^{+\infty} (-1)^k \cdot \frac{z^{-k-m}}{m!}
+$
+
+令 \(-k - m = -n \leq 0 \Rightarrow m = n - k \geq 0 \Rightarrow 0 \leq k \leq n\)，因此
+\[
+\sum_{k=0}^{+\infty} (-1)^k \cdot \frac{z^{-k-m}}{m!} = \sum_{n=0}^{\infty} (-1)^k \cdot \frac{z^{-n}}{(n-k)!}
+\]
+\textcolor{blue}{注:组合指数的正负是关键, 第一种情况$k-m$可正可负,故而需要讨论; 第二种情况$-k-m$只能非正, 故而没有讨论必要.}
+
+

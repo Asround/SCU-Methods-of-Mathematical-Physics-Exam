@@ -1,0 +1,219 @@
+\newpage
+% 8 -------------------------------------------------------------------------------
+\noindent \textcolor[RGB]{153,76,0}{8.使用固有函数法或者齐次化原理求解如下定解问题:}
+\begin{equation}
+    \begin{aligned}
+      \color[RGB]{153,76,0}
+        \begin{cases}
+			u_t=a^2u_{xx},\,(0<x<l,\,t>0)
+			\\
+			u(0,t)=0,\;u(l,t)=f(t)
+			\\
+			u(x,0)=0
+		\end{cases}
+		\notag
+    \end{aligned} 
+\end{equation}
+\textcolor{blue}{注: 对于各种方法的细节之处在解析中不做叙述(如求解固有值问题的步骤, 齐次化原理快速求解原理和固有函数法的逻辑等)}
+
+\noindent 解:
+
+\noindent 令$v(x,y)=u(x,y)-\frac{x}{l}f(t)$, 将原问题转化为如下的齐次边界条件定解问题:
+\begin{equation}
+  (\mathrm{I})\;
+  \begin{aligned}
+    \begin{cases}
+      v_t-a^2v_{xx}=-\frac{x}{l}f'(t)\quad & (1)
+      \\
+      v(0,t)=v(l,t)=0 &(2)
+      \\
+      v(x,0)=-\frac{x}{l}f(0) & (3)
+    \end{cases}
+    \notag
+  \end{aligned}
+\end{equation}
+\textcolor{red}{法一: 齐次化}
+
+\noindent 将问题$\mathrm{I}$分解为以下问题$\mathrm{II}$和$\mathrm{III}$的叠加:
+\begin{equation}
+  (\mathrm{II})\;
+  \begin{aligned}
+    \begin{cases}
+      v_t-a^2v_{xx}=0 \qquad & (1)
+      \\
+      v(0,t)=v(l,t)=0 &(2)
+      \\
+      v(x,0)=-\frac{x}{l}f(0) & (3)
+    \end{cases}
+    \qquad \qquad 
+    (\mathrm{III})\;
+      \begin{cases}
+        v_t-a^2v_{xx}= -\frac{x}{l}f'(t) \quad & (1)
+        \\
+        v(0,t)=v(l,t)=0 &(2)
+        \\
+        v(x,0)=0 & (3)
+      \end{cases}
+    \notag
+  \end{aligned}
+\end{equation}
+首先求解问题$(\mathrm{II})$,记其解为$v_1(x,t)$:
+
+\noindent 设$v_1=T(t)X(x)$满足方程(1)和边界条件(2),代入并分离变量得
+\begin{equation}
+  \begin{aligned}
+    \frac{T'}{a^2T}=\frac{X''}{X}=-\lambda,\; X(0)T( & t)=X(l)T(t)=0
+    \\
+    \begin{cases}
+      X''+\lambda X =0 
+      \\
+      X(0)=X(l)=0
+    \end{cases}
+    \Rightarrow \quad \lambda_k=\bigg( \frac{k\pi}{l} \bigg)^2 , & \quad X_k(x)=\sin{\frac{k\pi x}{l}},\;k=1,2,\dots
+    \\
+    T''+a^2\lambda T=0\,,\;\text{当}\lambda=\lambda_k\text{时},\;T_k(t)=c_k & \mathrm{e}^{ -d_k t},\;\text{其中}d_k = \lambda_k a^2 = \frac{k^2\pi^2a^2}{l^2}
+    \\
+    \therefore\; v_1(x,t)=\sum_{k=1}^{+\infty}c_k\mathrm{e}^{-d_kt}\sin{\frac{k\pi x}{l}} ,\;\text{其中}d_k = & \lambda_k a^2 = \frac{k^2\pi^2a^2}{l^2}, \;k=1,2\dots
+    \notag
+  \end{aligned}
+\end{equation}
+考察初始条件$(3)$, 有
+\begin{equation}
+  \begin{aligned}
+    & v_1(x,0)=v_1(x,t)=\color[RGB]{0,102,0}\sum_{k=1}^{+\infty}c_k\sin{\frac{k\pi x}{l}} = -\frac{x}{l}f(0)
+    \\
+    \because & \; ||X_k||^2=\frac{l}{2} \quad \therefore\; c_k=\frac{2}{l}\int_{0}^l -\frac{x}{l}f(0) \sin{\frac{k\pi x}{l}} = \frac{2(-1)^k}{k\pi}f(0)
+    \\
+    \therefore & \; v_1(x,t) = \sum_{k=1}^{+\infty} \frac{2(-1)^k}{k\pi}f(0) \mathrm{e}^{-d_kt} \sin{\frac{k\pi x}{l}}
+    \notag
+  \end{aligned}
+\end{equation}
+\newpage
+\noindent 再求解问题$(\mathrm{III})$,记其解为$v_2(x,t)$:
+
+\noindent 由齐次化原理, 其解易知为:
+\begin{equation}
+  \begin{aligned}
+    v_2(x,t) & = \sum_{k=1}^{+\infty}\int_0^t \frac{2(-1)^k}{k\pi}f'(\tau) \mathrm{e}^{-d_k(t-\tau)} \sin{\frac{k\pi x}{l}}\mathrm{d}\tau
+    \\
+    & = \sum_{k=1}^{+\infty} \frac{2(-1)^k}{k\pi} f(t) \sin{\frac{k\pi x}{l}} -
+    \sum_{k=1}^{+\infty} \frac{2(-1)^k}{k\pi} f(0)\mathrm{e}^{-d_kt} \sin{\frac{k\pi x}{l}} - 
+    \sum_{k=1}^{+\infty} \frac{2(-1)^k}{k\pi} d_k \bigg[ \int_0^t f(\tau) \mathrm{e}^{-d_k(t-\tau)} \mathrm{d}\tau \bigg] \sin{\frac{k\pi x}{l}}
+    \notag
+  \end{aligned}
+\end{equation}
+由叠加原理, 知:
+\begin{equation}
+  \begin{aligned}
+    v(x,t) =v_1(x,t)+v_2(x,t)=
+    \sum_{k=1}^{+\infty} \frac{2(-1)^k}{k\pi} f(t) \sin{\frac{k\pi x}{l}} - 
+    \sum_{k=1}^{+\infty} \frac{2(-1)^k}{k\pi} d_k \bigg[ \int_0^t f(\tau) \mathrm{e}^{-d_k(t-\tau)} \mathrm{d}\tau \bigg] \sin{\frac{k\pi x}{l}}
+    \notag
+  \end{aligned}
+\end{equation}
+则原问题的解为:
+\begin{equation}
+  \begin{aligned}
+    u(x,t) & =v(x,t)+\frac{x}{l}f(t) \\
+    & =
+    \sum_{k=1}^{+\infty} \frac{2(-1)^k}{k\pi} f(t) \sin{\frac{k\pi x}{l}} + 
+    \sum_{k=1}^{+\infty} (-1)^{k+1}\frac{2k\pi a^2}{l^2} \bigg[ \int_0^t f(\tau) \mathrm{e}^{-d_k(t-\tau)} \mathrm{d}\tau \bigg] \sin{\frac{k\pi x}{l}}
+    + \frac{x}{l}f(t)
+    \notag
+  \end{aligned}
+\end{equation}
+\textcolor{red}{法二: 固有函数法}
+
+\noindent 由解法一, 知: 当$ -\frac{x}{l}f'(t) \equiv 0 $时, 由分离变量法得到其固有值和固有函数为:
+\begin{equation}
+  \begin{aligned}
+    \lambda_k=\bigg( \frac{k\pi}{l} \bigg)^2 , & \quad X_k(x)=\sin{\frac{k\pi x}{l}},\;k=1,2,\dots
+    \notag
+  \end{aligned}
+\end{equation}
+设$v(x,t)=\sum_{k=1}^{+\infty}T_k(t)\sin{\frac{k\pi x}{l}}$,并且$\color{blue}-\frac{x}{l}=\sum_{K=1}^{+\infty}c_k\sin{\frac{k\pi x}{l}}$,其中$c_k=\frac{2}{l}\int_0^l(-\frac{x}{l})\sin{\frac{k\pi x}{l}}\,\mathrm{d}x=\frac{2(-1)^k}{k\pi}$
+
+\noindent 将级数带入$(\mathrm{I})$中的方程$(1)$和初始条件$(3)$, 比较系数得:
+\begin{equation}
+  \begin{aligned}
+    (\mathrm{IV})\;
+    \begin{cases}
+      T'_k(t)+ b_kT_k(t)= c_k f'(t) \quad &  (1)
+      \\
+      T_k(0) = c_k f(0) & (2) 
+    \end{cases}
+    \quad \text{其中}b_k=a^2\lambda_k ,\;k=1,2,\dots
+    \notag
+  \end{aligned}
+\end{equation}
+对于一阶线性微分方程(1), 由微积分知识, 可知其通解为:
+\begin{equation}
+  \begin{aligned}
+    T_k(t)= \mathrm{e}^{-\int b_k\,\mathrm{d}t}\bigg[ C + \int c_k f'(t)\mathrm{e}^{\int b_k\,\mathrm{d}t} \bigg],\;C\text{为任意常数}
+    \notag
+  \end{aligned}
+\end{equation}
+通过分部积分将$f'(t)$还原为$f(t)$:
+\begin{equation}
+  \begin{aligned}
+    T_k(t)=C\mathrm{e}^{-b_kt}+c_kf(t)-c_k b_k\mathrm{e}^{-b_k t}\int f(t)\mathrm{e}^{b_k t}\,\mathrm{d}t
+    \notag
+  \end{aligned}
+\end{equation}
+由初始条件$(2)$:
+\begin{equation}
+  \begin{aligned}
+    T_k(0) = C+c_k f(0) - c_kb_k\bigg[\int f(t)\mathrm{e}^{b_k t}\,\mathrm{d}t \bigg]\bigg|_{t=0} = c_kf(0)\;
+    \Rightarrow\; \bigg[\int f(t)\mathrm{e}^{b_k t}\,\mathrm{d}t\bigg]\bigg|_{t=0} =\frac{C}{c_kb_k}
+    \notag
+  \end{aligned}
+\end{equation}
+
+\noindent 不妨令$C=0$,则有:
+\begin{equation}
+  \begin{aligned}
+     0 & = \bigg[\int f(t)\mathrm{e}^{b_k t}\,\mathrm{d}t\bigg]\bigg|_{t=0} = 
+    \bigg[\int_{t_0}^t f(\tau)\mathrm{e}^{b_k \tau}\,\mathrm{d}\tau\bigg]\bigg|_{t=0}\;
+    \Rightarrow\;t_0=0
+    \\
+    & \Rightarrow \; T_k(t)=c_kf(t) - c_k b_k\mathrm{e}^{-b_kt}\int_{0}^t f(\tau)\mathrm{e}^{b_k \tau}\,\mathrm{d}\tau
+    = c_k\big[ f(t) - b_k\int_0^t f(\tau) \mathrm{e}^{-b_k(t-\tau)}\,\mathrm{d}\tau \big]
+    \\
+    & \therefore\; v(x,t)  =\sum_{k=1}^{+\infty} c_k\big[ f(t) - b_k\int_0^t f(\tau) \mathrm{e}^{-b_k(t-\tau)}\,\mathrm{d}\tau \big] \sin{\frac{k\pi x}{l}}
+    \\
+    & \qquad \quad \;\;=f(t)\sum_{k=1}^{+\infty}c_k\sin{\frac{k\pi x}{l}} - \sum_{k=1}^{+\infty}c_k b_k \int_0^t f(\tau) \mathrm{e}^{-b_k(t-\tau)}\,\mathrm{d}\tau
+    \notag
+  \end{aligned}
+\end{equation}
+将$b_k=a^2\big(\frac{k\pi}{l}\big)^2,\;c_k=\frac{2(-1)^k}{k\pi},\;\color{blue}\sum_{K=1}^{+\infty}c_k\sin{\frac{k\pi x}{l}}=-\frac{x}{l}$带入, 得:
+\begin{equation}
+  \begin{aligned}
+    & v(x,t) = -\frac{x}{l}f(t) - \sum_{k=1}^{+\infty}(-1)^k\frac{2k\pi a^2}{l^2}\int_0^tf(\tau)\mathrm{e}^{-\big(\frac{k\pi a}{l} \big)^2(t-\tau)}\,\mathrm{d}\tau \sin{\frac{k\pi x}{l}}
+    \\
+    & \therefore\; u(x,t) = v(x,t) + \frac{x}{l}f(t) =\sum_{k=1}^{+\infty}(-1)^{k+1}\frac{2k\pi a^2}{l^2}\int_0^tf(\tau)\mathrm{e}^{-\big(\frac{k\pi a}{l} \big)^2(t-\tau)}\,\mathrm{d}\tau \sin{\frac{k\pi x}{l}}
+    \notag
+  \end{aligned}
+\end{equation}
+\textcolor{blue}{注1: 两种方法的答案看似不相同, 实则是完全一样的, 只需对法一的解进行一定变形化简即可:}
+\begin{equation}
+  \begin{aligned}
+    u(x,t) =
+    \color{blue}\sum_{k=1}^{+\infty} \frac{2(-1)^k}{k\pi} f(t) \sin{\frac{k\pi x}{l}} + \color{black}
+    \sum_{k=1}^{+\infty} (-1)^{k+1}\frac{2k\pi a^2}{l^2} \bigg[ \int_0^t f(\tau) \mathrm{e}^{-d_k(t-\tau)} \mathrm{d}\tau \bigg] \sin{\frac{k\pi x}{l}}
+    +\color{blue} \frac{x}{l}f(t) \qquad \qquad \qquad
+    \\
+    \color{blue}\sum_{k=1}^{+\infty} \frac{2(-1)^k}{k\pi} f(t) \sin{\frac{k\pi x}{l}} \color{black} =
+    \frac{f(t)}{f(0)} \sum_{k=1}^{+\infty} \bigg[\frac{2(-1)^k}{k\pi} f(0)\bigg] \sin{\frac{k\pi x}{l}} = 
+    \frac{f(t)}{f(0)} \color[RGB]{0,102,0} \sum_{k=1}^{+\infty}c_k \sin{\frac{k\pi x}{l}} \color{black} = 
+    \frac{f(t)}{f(0)}\cdot(\color[RGB]{0,102,0} -\frac{x}{l}f(0) \color{black}) = 
+    \color{blue}-\frac{x}{l}f(t)
+    \\
+    \Rightarrow\; u(x,t) = \sum_{k=1}^{+\infty} (-1)^{k+1}\frac{2k\pi a^2}{l^2} \bigg[ \int_0^t f(\tau) \mathrm{e}^{-d_k(t-\tau)} \mathrm{d}\tau \bigg] \sin{\frac{k\pi x}{l}}
+    \qquad \qquad \qquad \qquad \qquad \qquad \qquad \qquad \qquad \qquad \quad 
+    \notag
+  \end{aligned}
+\end{equation}
+
+\textcolor{blue}{可以发现,经过上述的变形化简, 得到的解与法二得到的解是完全一致的}
+
+\noindent\textcolor{blue}{注2:法二中求解$T_k(t)$时采用了高等数学的方法, 但也可以采用齐次化的办法, 过程将会简单许多.这在正式课程中也有介绍, 本解析就不做赘述了. 读者可自行模仿PED齐次化的做法来求解题目中涉及的(非齐次)一阶线性微分方程.}

@@ -1,0 +1,49 @@
+% 11 -------------------------------------------------------------------------------
+
+\noindent \textcolor[RGB]{153,76,0}{11.写出如下初值问题基本解对应的初值问题,用Fourier变换法求基本解U(x,t),
+再用基本解表示出原初值问题的解u(x,t)的积分表达式:}
+\begin{equation}
+  \color[RGB]{153,76,0}
+    \begin{aligned}
+        \begin{cases}
+			u_{tt}+2bu_{t}=a^2u_{xx}-b^2u+f(x,y),\,(-\infty<x<+\infty,\,t>0)
+			\\
+			u(x,0)=0,\,u_t(x,0)=\psi(x)
+		\end{cases}
+		\notag
+    \end{aligned} 
+\end{equation}
+解：对方程和初始条件关于 $x$ 作 Fourier 变换，并设 $\mathscr{F}[u(x,t)] = \hat{u}(\omega,t)$，则
+\[
+\begin{cases}
+  \begin{aligned}
+    &\hat{u}_{tt}(\omega,t) + 2b\hat{u}_t(\omega,t) + \left(a^2 \omega^2 + b^2\right)\hat{u}(\omega,t) = 0 &\quad (1) \\
+    &\hat{u}(\omega,0) = 0, \quad \hat{u}_t(\omega,0) = \hat{\psi}(\omega) &\quad (2)
+  \end{aligned}
+\end{cases}
+\]
+
+\noindent 方程 (1) 的特征根：
+\[
+r^2 + 2br + \left(a^2 \omega^2 + b^2\right) = 0 \implies r = -b \pm i a \omega
+\]
+
+\noindent 故 (1) 的通解为：
+\[
+\hat{u}(\omega,t) = \mathrm{e}^{-bt}\left(A \cos \omega a t + B \sin \omega a t\right)
+\]
+
+\noindent 又由初始条件 (2) 得
+\[
+A = 0, \quad B = \frac{\hat{\psi}(\omega)}{\omega a} \implies \hat{u}(\omega,t) = \mathrm{e}^{-bt} \frac{\hat{\psi}(\omega)}{\omega a} \sin \omega a t = \frac{1}{2a} \mathrm{e}^{-bt} \hat{\psi}(\omega) \frac{2 \sin \omega a t}{\omega}
+\]
+
+\noindent 因此，
+\[
+u(x,t) = \mathscr{F}^{-1}\left[\mathrm{e}^{-bt} \frac{\hat{\psi}(\omega)}{\omega} \sin \omega a t\right] = \frac{1}{2a} \mathrm{e}^{-bt} \mathscr{F}^{-1}\left[\hat{\psi}(\omega) \frac{2 \sin \omega a t}{\omega}\right]
+\]
+
+\noindent 利用卷积性质，得：
+\[
+u(x,t) = \frac{1}{2a} \mathrm{e}^{-bt} \left\{\psi(x) * H(at - |x|)\right\} = \frac{1}{2a} \mathrm{e}^{-bt} \int_{x-at}^{x+at} \psi(\xi) \, \mathrm{d}\xi
+\]

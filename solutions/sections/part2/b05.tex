@@ -1,0 +1,47 @@
+%--------------------------------------------- 5 ----------------------------------------------------
+\noindent \textcolor[RGB]{153,76,0}{5. 根据 Green 第二公式写出 Poisson 方程 Dirichlet 问题解的积分表达式。}
+% 可能是exam-zh导致无法打出正体的罗马字符, 询问DeepSeek后, 采用\usepackage{siunitx} 并使用命令 $\upOmega$ 以及 $\upDelta$ 成功实现
+
+\noindent 解：
+
+考区域$ \upOmega $上Poisson方程Dirichlet问题
+\[
+\begin{cases} 
+\upDelta u = -f(M), & M \in \upOmega \subset \mathbb{R}^3 \\ 
+u = \varphi(M), & M \in \partial \upOmega 
+\end{cases}
+\]
+
+定义 Green 函数 \( G(M; M_0) \) 满足：
+\[
+\begin{cases}
+\upDelta G = -\delta(M - M_0), & M \in \upOmega \\
+G = 0, & M \in \partial \upOmega
+\end{cases}
+\]
+
+在 Green 第二公式中，取 \( u(M) \) 为 Poisson 方程的解，\( v(M) = G(M; M_0) \)，则有：
+\[
+\iiint_{\upOmega} (u \upDelta G - G \upDelta u) \, \mathrm{d}M = \iint_{\partial \upOmega} \left( u \frac{\partial G}{\partial n} - G \frac{\partial u}{\partial n} \right) \mathrm{d}S
+\]
+
+由于 \(\upDelta G = -\delta(M - M_0)\)，代入后(由筛选性)得到：
+\[
+\iiint_{\upOmega} u \upDelta G \, \mathrm{d}M = -\iiint_{\upOmega} u(M) \delta(M - M_0) \, \mathrm{d}M = -u(M_0)
+\]
+
+结合 Poisson 方程 \(\upDelta u = -f(M)\)，得到：
+\[
+-u(M_0) = \iint_{\partial \upOmega} \left( u \frac{\partial G}{\partial \overrightarrow{n}} - G \frac{\partial u}{\partial \overrightarrow{n}} \right) \mathrm{d}S - \iiint_{\upOmega} G(M; M_0) f(M) \, \mathrm{d}M
+\]
+
+由于在边界 \(\partial \upOmega\) 上 \( G = 0 \)，且 \( u = \varphi(M) \)，最终得到 Poisson 方程 Dirichlet 问题解的积分表达式：
+\[
+u(M_0) = -\iint_{\partial \upOmega} \frac{\partial G(M; M_0)}{\partial \overrightarrow{n}} \varphi(M) \, \mathrm{d}S + \iiint_{\upOmega} G(M; M_0) f(M) \, \mathrm{d}M
+\]
+
+\textcolor{blue}{注:由格林函数的对称性转换后得到的如下式子更符合物理解释的习惯以及使用习惯, 但不是题目要求的积分表达式(解答最后若以该式作为最终答案, 需考虑适当扣分)}
+\[\color{blue}
+u(M) = -\iint_{\partial0 \upOmega} \frac{\partial_0 G(M; M_0)}{\partial_0 \overrightarrow{n}} \varphi(M_0) \, \mathrm{d}S_0 + \iiint_{\upOmega} G(M; M_0) f(M_0) \, \mathrm{d}M_0
+\]
+

@@ -1,0 +1,61 @@
+% 5 -------------------------------------------------------------------------------
+\noindent \textcolor[RGB]{153,76,0}{5.求函数$f(z)=\dfrac{2}{1+z^2}$在闭平面各孤立奇点去心邻域的洛朗展式,并写出收敛圆环.}\
+
+\noindent \textcolor{blue}{(注: 题干部分指出了“闭平面”,则应该考虑无穷远点)}
+
+\noindent 解:
+
+\noindent 在整个闭平面上,奇点有$\pm i,\,\infty$三个
+
+(1)$z=i$, 收敛圆环为 $0<|z-i|<2$
+\begin{equation}
+  \begin{aligned}
+    f(z) & = \frac{2}{z-i}\cdot \frac{1}{z+i} = \frac{2}{z-i}\cdot \frac{1}{(z-i)+2i}=
+           \frac{1}{i(z-i)}\cdot \frac{1}{1-\frac{1(z-i)}{2}}
+           \\
+         & = \frac{1}{i(z-i)} \sum_{n=0}^{+\infty} \Big[\frac{i(z-i)}{2}\Big]^n = 
+             \sum_{n=0}^{+\infty} \frac{i^{n-1}(z-i)^{n-1}}{2^n}
+             \notag
+  \end{aligned}
+\end{equation} 
+\begin{equation}
+  \begin{aligned}
+    \therefore\;f(z) = \sum_{n=-1}^{+\infty} \frac{i^{n}}{2^{n+1}}(z-i)^{n}
+    \notag
+  \end{aligned}
+\end{equation}
+
+(2)$z=-i$, 收敛圆环为 $0<|z+i|<2$
+\begin{equation}
+  \begin{aligned}
+    f(z) & = \frac{2}{z+i}\cdot \frac{1}{z-i} = \frac{2}{z-i}\cdot \frac{1}{(z+i)-2i}=
+           \frac{i}{(z+i)}\cdot \frac{1}{1+\frac{i(z+i)}{2}}
+           \\
+         & = \frac{i}{z+i} \sum_{n=0}^{+\infty}(-1)^2 \Big[\frac{i(z+i)}{2}\Big]^n = 
+             \sum_{n=0}^{+\infty} \frac{(-1)^n i^{n+1}(z+i)^{n-1}}{2^n}
+             \notag
+  \end{aligned}
+\end{equation} 
+\begin{equation}
+  \begin{aligned}
+    \therefore\;f(z) = \sum_{n=-1}^{+\infty} \frac{(-i)^n}{2^{n+1}}(z+i)^{n}
+    \notag
+  \end{aligned}
+\end{equation}
+\newpage
+(3)$z=\infty$, 收敛圆环为 $1<|z|<+\infty$
+\begin{equation}
+  \begin{aligned}
+    f(z) = \frac{1}{z^2}\cdot\frac{1}{1+\frac{1}{z^2}} =
+           \frac{1}{z^2} \sum_{n=0}^{+\infty}(-1)^2(\frac{1}{z^2})^n = 
+           \sum_{n=0}^{+\infty}\frac{(-1)^n}{z^{2n+2}}
+             \notag
+  \end{aligned}
+\end{equation} 
+\begin{equation}
+  \begin{aligned}
+    \therefore\;f(z) = \sum_{n=1}^{+\infty}\frac{(-1)^{n-1}}{z^{2n}}
+    \notag
+  \end{aligned}
+\end{equation}
+

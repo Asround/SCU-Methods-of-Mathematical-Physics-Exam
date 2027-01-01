@@ -1,0 +1,61 @@
+% 10 -------------------------------------------------------------------------------
+
+\noindent \textcolor[RGB]{153,76,0}{10.使用镜像法求解半平面$\{(x,y)|x>y\}$Poisson方程Dirichlet问题的Green函数,
+并用格林函数法求下列边值问题的解}
+\begin{equation}
+  \color[RGB]{153,76,0}
+    \begin{aligned}
+        \begin{cases}
+			u_{xx}+u_{yy}=f(x,y),\,(-\infty<x<+\infty,\,t>0)
+			\\
+			u(x,y)=0,\,x=y
+		\end{cases}
+		\notag
+    \end{aligned} 
+\end{equation}
+解：考虑
+
+\[
+\begin{cases} 
+\upDelta G(x,y; \xi, \eta) = -\delta(x-\xi, y-\eta), \quad x > y, \quad \xi > \eta , \\
+G(x,y; \xi, \eta) = 0, \quad x = y
+\end{cases}
+\]
+
+设 $M(x, y)$, $M_0(\xi, \eta)$, 并定义 $U(M - M_0) = \frac{1}{2\pi} \ln \frac{1}{|M M_0|}$
+
+$M_0$ 关于 $y = x$ 的对称点是 $M_1 = (\eta , \xi)$，当 $M \in \{x-y=0\}$ 时，有
+$
+|MM_0| = |MM_1|
+$
+
+因此，格林函数为
+
+\[
+G(M; M_0) = \frac{1}{2\pi} \ln \frac{1}{|MM_0|} - \frac{1}{2\pi} \ln \frac{1}{|MM_1|} = \frac{1}{2\pi} \ln \frac{|MM_1|}{|MM_0|}
+\]
+
+即，
+
+\[
+G(x, y; \xi, \eta) = \frac{1}{2\pi} \ln \frac{\sqrt{(x - \eta)^2 + (y - \xi)^2}}{\sqrt{(x - \xi)^2 + (y - \eta)^2}} = \frac{1}{4\pi} \ln \frac{(x - \eta)^2 + (y - \xi )^2}{(x - \xi)^2 + (y - \eta)^2}
+\]
+
+由Poisson方程Dirichlet问题解的积分表达式：
+
+\begin{equation}
+  \begin{aligned}
+    u(M) & = -\int_{\partial D} \frac{\partial_0 G(M; M_0)}{\partial_0 \overrightarrow{n}} \varphi(M_0) \, \mathrm{d}s_0 + \iint_D G(M; M_0) f(M_0) \, \mathrm{d}M_0
+    \\
+    & =  -\int_{\partial D} \frac{\partial_0 G(M; M_0)}{\partial_0 \overrightarrow{n}} \cdot 0 \, \mathrm{d}s_0 + \iint_D G(M; M_0) f(M_0) \, \mathrm{d}M_0
+    \notag
+  \end{aligned}
+\end{equation}
+
+
+最终得到：
+
+\[
+u(x, y) = \frac{1}{4\pi} \int_{-\infty}^{x} \mathrm{d}\eta \int_{-\infty}^{+\infty} \ln \frac{(x - \eta)^2 + (y - \xi )^2}{(x - \xi)^2 + (y - \eta)^2} f(\xi, \eta) \, \mathrm{d}\xi
+\]
+

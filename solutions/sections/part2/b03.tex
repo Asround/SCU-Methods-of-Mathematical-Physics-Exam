@@ -1,0 +1,29 @@
+%--------------------------------------------- 3 ----------------------------------------------------
+\noindent \textcolor[RGB]{153,76,0}{3.求函数$f(z)=\mathrm{e}^z\cos{z}$和$g(z)=\mathrm{e}^{z}\sin{z}$在$z=0$的泰勒展式.}
+
+\noindent 解: 
+
+\noindent(1)对$f(z)=\mathrm{e}^z\cos{z}$
+\begin{equation}
+  \begin{aligned}
+    f(z) & = \mathrm{e}^z \cos z = \mathrm{e}^z \cdot \frac{\mathrm{e}^{iz} + \mathrm{e}^{-iz}}{2} = \frac{1}{2} \left[ \mathrm{e}^{(1+i)z} + \mathrm{e}^{(1-i)z} \right] 
+    \\
+    & =  \frac{1}{2} \left[ \sum_{n=0}^{+\infty} \frac{(1+i)^n z^n}{n!} + \sum_{n=0}^{+\infty} \frac{(1-i)^n z^n}{n!} \right] = \sum_{n=0}^{+\infty} \frac{\textcolor{blue}{(1+i)^n + (1-i)^n}}{2} \cdot \frac{z^n}{n!}
+    \\
+    & = \sum_{n=0}^{+\infty} \frac{\textcolor{blue}{\text{Re}[(1+i)^n]}}{n!} z^n = \sum_{n=0}^{+\infty} \frac{2^{\frac{n}{2}} \cos \frac{n\pi}{4}}{n!} z^n
+    \notag
+  \end{aligned}
+\end{equation}
+(2)对$g(z)=\mathrm{e}^{z}\sin{z}$
+\begin{equation}
+  \begin{aligned}
+    g(z) & = \mathrm{e}^z \sin z = \mathrm{e}^z \cdot \frac{\mathrm{e}^{iz} - \mathrm{e}^{-iz}}{2i} = \frac{1}{2i} \left[ \mathrm{e}^{(1+i)z} - \mathrm{e}^{(1-i)z} \right] \\
+    & = \frac{1}{2i} \left[ \sum_{n=0}^{+\infty} \frac{(1+i)^n z^n}{n!} - \sum_{n=0}^{+\infty} \frac{(1-i)^n z^n}{n!} \right] 
+    = \sum_{n=0}^{+\infty} \frac{1}{i} \color{blue}\frac{ (1+i)^n - (1-i)^n }{2} \color{black}\cdot \frac{z^n}{n!} \\
+    & = \sum_{n=0}^{+\infty} \frac{\textcolor{blue}{\text{Im}[(1+i)^n]}}{n!} z^n 
+    = \sum_{n=0}^{+\infty} \frac{2^{\frac{n}{2}} \sin \frac{n\pi}{4}}{n!} z^n
+    \notag
+  \end{aligned}
+\end{equation}
+\textcolor{blue}{注:蓝色部分的内容在“拓展延申”部分会进一步说明.}
+\newpage

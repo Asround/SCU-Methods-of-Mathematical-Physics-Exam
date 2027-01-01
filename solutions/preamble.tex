@@ -1,0 +1,54 @@
+
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{hyperref} % 超链接
+\usepackage{unicode-math} % 更多符号(考虑正体罗马字符) 然而没用
+\usepackage{siunitx} % 更多符号(考虑正体罗马字符) 用 \upOmega 可以实现正体
+
+
+\usepackage{siunitx}
+
+\examsetup{
+  page = {
+    size            = a3paper,
+    show-columnline = false
+  },
+  style/fullwidth-stop = catcode,
+  sealline = {
+    show        = false,
+    scope       = mod-2,
+    circle-show = false,
+    line-type   = solid,
+    odd-info-content = {
+      % {\heiti \zihao{4}姓名} {\underline{\hspace*{8em}}},
+      % {\heiti \zihao{4}准考证号} {\examsquare{9}},
+      % {\heiti \zihao{4}考场号}{\examsquare{2}},
+      % {\heiti \zihao{4}座位号} {\examsquare{2}},
+    },
+    odd-info-xshift = 12mm,
+    % text = {此卷只装订不密封},
+    text-width = 0.98\textheight,
+    text-format  = \zihao{-3}\sffamily,
+    text-xshift = 20mm
+  },
+  square = {
+    x-length = 1.8em,
+    y-length = 1.6em
+  }
+}
+
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{caption}
+\captionsetup[figure]{labelformat=empty} % 这3行是图片无编号设置
+
+\usepackage{listings} % 加方框
+
+% 行内公式统一按照行间的样式
+\everymath{\displaystyle}
+
+\title{ }
+
+\subject{数学物理方法}
+
+

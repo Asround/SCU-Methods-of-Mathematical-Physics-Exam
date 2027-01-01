@@ -1,0 +1,48 @@
+% 1 -------------------------------------------------------------------------------
+\noindent \textcolor[RGB]{153,76,0}{1.使用复变函数的知识,求解:}
+\vspace*{3pt}
+
+\textcolor[RGB]{153,76,0}{(1)表示出$\sin{3\theta}$和$\cos{3\theta}$}
+\textcolor[RGB]{153,76,0}{(使用$\sin{\theta}$和$\cos{\theta}$)}
+\vspace*{3pt}
+
+\textcolor[RGB]{153,76,0}{(2)并给出表示$\sin{(n\theta)}$和$\cos{(n\theta)}$(n为正整数)的一般思路.(无需计算出最终结果) }
+
+\vspace*{12pt}
+
+\noindent 解:
+
+\noindent(1) 
+
+\noindent 由棣莫弗(De Moivre)公式:
+\begin{equation}\label{De}
+  \begin{aligned}
+    \color{red}{(\cos\theta+i\sin\theta)^n=\cos{n\theta}+i\sin{n\theta}}
+  \end{aligned}
+\end{equation}
+令式\eqref{De}中$n=3$, 并将左边按二项式展开得:
+\begin{align}\label{1.2}
+    (\cos\theta+i\sin\theta)^3 & = \cos^3\theta +3i\cos^2\theta\sin\theta -3\cos\theta\sin^2\theta -i\sin^3\theta \notag \\
+                              & =(\cos^3\theta-3\cos\theta\sin^2\theta)+i(3\cos^2\theta\sin\theta-\sin^3\theta)
+\end{align}
+比较$n=3$时的式\eqref{De}和式\eqref{1.2}的实部和虚部得:(并使用三角函数平方和关系进一步化简)
+\begin{equation}
+  \begin{aligned}
+    \begin{cases}
+    \cos{3\theta}=\cos^3\theta-3\cos\theta\sin^2\theta=4\cos^3\theta-3\cos\theta
+    \\
+    \sin{3\theta}=3\cos^2\theta\sin\theta-\sin^3\theta=3\sin\theta-4\sin^3\theta
+    \notag
+    \end{cases}
+  \end{aligned}
+\end{equation}
+(2)
+
+\noindent 思路描述:
+
+\noindent 1. 使用De Moivre公式, 将左边按二项式展开, 并按照实部虚部化简整合为 $ R_1(\cos\theta,\sin\theta)+iR_2(\cos\theta,\sin\theta) $ 的形式($R_1$和$R_2$为有理多项式函数)
+
+\noindent 2. 将上式与De Moivre公式右边进行实部虚部比较, 再视情况使用$\sin^2 x+\cos^2 x=1$进行化简, 即可得到答案
+
+\noindent \textcolor{blue}{注: De Moivre公式的证明和n倍角一般公式公式将在“拓展延申”部分给出}
+

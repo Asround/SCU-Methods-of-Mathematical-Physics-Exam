@@ -1,0 +1,97 @@
+%----------------------------------- 拓展延伸部分 -----------------------------------------------
+\newpage
+\section{
+  拓展延伸：
+}
+\noindent 1.De Moivre公式的证明
+
+公式回顾: $ \color{red}{(\cos\theta+i\sin\theta)^n=\cos{n\theta}+i\sin{n\theta}},\;n\in\mathbb{Z} $
+
+\noindent 证明:
+
+采用指数式. 则左边$= \big( \mathrm{e}^{i\theta}\big)^n = \mathrm{e}^{in\theta} =$右边, 得证.
+
+\noindent 2.
+\textcolor{blue}{\underline{\href{https://zhuanlan.zhihu.com/p/9209749788}{n倍角公式}}}(ctrl+左键跳转到文章网址)
+
+\noindent \bullet 双阶乘形式:
+
+\( n \) 不管是奇数还是偶数时： 
+\[
+\cos nx = n \sum_{p=0}^{\left\lfloor \frac{n}{2} \right\rfloor} (-1)^p \frac{(2n - 2p - 2)!!}{(2p)!! (n - 2p)!} \cos^{n-2p} x
+\]
+
+\( n \) 为奇数时：  
+\[
+\sin nx = n \sum_{p=0}^{n-1} (-1)^{-\frac{n-1}{2}} \frac{(2n - 2p - 2)!!}{(2p)!! (n - 2p)!} \sin^{n-2p} x
+\]
+
+\( n \) 为偶数时：  
+\[
+\sin nx = \cos x \sum_{p=0}^{n-1} (-1)^{-\frac{n}{2}} \frac{(2n - 2p - 2)!!}{(2p)!! (n - 2p - 1)!} \sin^{n-2p-1} x
+\]
+
+
+\noindent \bullet 幂级数形式:
+
+\( n \) 为奇数时：  
+\[
+\cos nx = n \sum_{p=0}^{\frac{n-1}{2}} (-1)^{\frac{n-1}{2}-p} \frac{\prod_{k=1}^{p} [n^2 - (2k-1)^2]}{(2p+1)!} \cos^{2p+1}x
+\]
+
+\( n \) 为偶数时：  
+\[
+\cos nx = \sum_{p=0}^{\frac{n}{2}} (-1)^{\frac{n}{2}-p} \frac{\prod_{k=1}^{p} [n^2 - (2k-2)^2]}{(2p)!} \cos^{2p}x
+\]
+
+\( n \) 为奇数时：  
+\[
+\sin nx = n \sum_{p=0}^{\frac{n-1}{2}} (-1)^p \frac{\prod_{k=1}^{p} [n^2 - (2k-1)^2]}{(2p+1)!} \sin^{2p+1}x
+\]
+
+\( n \) 为偶数时：  
+\[
+\sin nx = n \cos x \sum_{p=0}^{\frac{n}{2}-1} (-1)^p \frac{\prod_{k=1}^{p} [n^2 - 4k^2]}{(2p+1)!} \sin^{2p+1}x
+\]
+\textcolor{blue}{注: 原文章由一般的递推入笔, 又从本解析也涉及的De Moivre公式开始, 一步一步推导. 十分精彩且通俗, 数学上也不是很高深, 推荐阅读.}
+
+\newpage
+\noindent 3. 附加题3.蓝色部分的说明
+\[\color{blue}
+  (1+i)^n + (1-i)^n = 2\mathrm{Re}\left[(1+i)^n\right]
+  ,\quad
+  (1+i)^n - (1-i)^n = 2\mathrm{Im}\left[(1+i)^n\right]
+\]
+
+说明: 不难发现, 只要满足条件 $ (1-i)^n =\overline{(1+i)^n}$ .上面两式则自动成立.
+而只需要知道等式:$\color{red} \left(\overline{z}\right)^n = \overline{\left( z^n \right)} $ 即可发现条件显然满足. 
+至于该等式的证明, 简单的数学归纳法即可证明, 就留给读者自行练手了.
+
+重点在于, 当读者比较熟悉\textcolor{red}{凑欧拉公式}的解法时, 看到本解析中$\cos$部分取实部, $\sin$ 部分取虚部时. 
+必然会联想到凑欧拉公式中也是这样的做法(或者说积分部分也有这样的类型). 事实就是, 本题确实可以使用欧拉公式求解, 并且还会使得求解过程稍微简单一点.
+下面便进行简单说明:
+\begin{equation}
+  \begin{aligned}
+    f(z)+ig(z) & =\mathrm{e}^z(\cos z+i\sin z)=\mathrm{e}^{z+iz}\\
+    & = \sum_{n=0}^{+\infty} \frac{(z+iz)^n}{n!} = \sum_{n=0}^{+\infty} \frac{(1+i)^n}{n!}z^n
+    \notag
+  \end{aligned}
+\end{equation}
+那么分别取上面幂级数的实部和虚部, 即可得到$f(z)$和$g(z)$了. (后续步骤见解析, 略)
+
+\noindent 4.附加题8.中$I_1,I_2$的关系说明(凑欧拉公式)
+
+记$f(x)=\mathrm{e}^{\sin{nx}}\{\sin[x-\cos(nx)]\},\,
+g(x)=\mathrm{e}^{\sin{nx}}\{\cos[x-\cos(nx)]\},\,
+h(x)=\mathrm{e}^{-i\mathrm{e}^{inx}} \mathrm{e}^{ix}$
+\begin{equation}
+  \begin{aligned} 
+    g(x)+if(x)=\mathrm{e}^{\sin{nx}}\cdot \mathrm{e}^{i(x-\cos(nx))} & = \mathrm{e}^{-i\left[ \cos(nx) + i\sin(nx)\right]} \cdot \mathrm{e}^{ix} 
+    \\
+    & = \mathrm{e}^{-i\mathrm{e}^{inx}} \cdot \mathrm{e}^{ix} =h(x)
+    \\
+    \therefore \; I_1=\int_0^{2\pi} f(x)\,\mathrm{d}x = \mathrm{Im}\left[ \int_0^{2\pi} h(x)\,\mathrm{d}x \right] =\mathrm{Im}\left[ I_2 \right]
+    \notag
+  \end{aligned}
+\end{equation}
+

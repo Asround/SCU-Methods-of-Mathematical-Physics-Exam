@@ -1,0 +1,47 @@
+%--------------------------------------------- 4 ----------------------------------------------------
+\noindent \textcolor[RGB]{153,76,0}{4.用积分变换法求解下列定解问题:}
+\begin{equation}\color[RGB]{153,76,0}
+    \begin{aligned}
+        \begin{cases}
+			u_{t}=u_{xx}+tu,\,(-\infty<x<+\infty,\,t>0)
+			\\
+			u(x,0)=\varphi(x)
+		\end{cases}
+		\notag
+    \end{aligned} 
+\end{equation}
+
+
+
+\noindent 解: 
+
+设 $\mathcal{F}[u(x,t)] = \hat{u}(\omega,t)$，则
+$$ \begin{cases}
+\hat{u}_t(\omega,t) + (\omega^2 - t) \hat{u}(\omega,t) = 0\quad(1) \\
+\hat{u}(\omega,0) = \hat{\varphi}(\omega)\qquad \qquad \qquad \quad \,(2)
+\end{cases} $$
+
+对于齐次一阶线性微分方程(1), 其通解为
+$$ \hat{u}(\omega,t) = c \mathrm{e}^{-\int (\omega^2 - t) \, dt} = c \mathrm{e}^{\frac{1}{2}t^2 - \omega^2 t} $$
+
+由 (2) 得 $\hat{u}(\omega,0) = c = \hat{\varphi}(\omega)$，因此
+\[
+\hat{u}(\omega,t) = \hat{\varphi}(\omega) \mathrm{e}^{\frac{1}{2}t^2 - \omega^2 t} = \mathrm{e}^{\frac{1}{2}t^2} \left[ \hat{\varphi}(\omega) \mathrm{e}^{-\omega^2 t} \right]
+\]
+\[
+\therefore \quad \mathcal{F}^{-1} [\hat{\varphi}(\omega)] = \varphi(x), \quad \mathcal{F}^{-1} [\mathrm{e}^{-\omega^2 t}] = K(x,t) = \frac{1}{2} \sqrt{\frac{1}{\pi t}} \mathrm{e}^{-\frac{x^2}{4t}}
+\]
+
+由卷积定理：
+\begin{equation}
+  \begin{aligned}
+    u(x,t) = \mathcal{F}^{-1}[\hat{u}(\omega,t)] & = \mathrm{e}^{\frac{t^2}{2}} \mathcal{F}^{-1} [\hat{\varphi}(\omega) \mathrm{e}^{-\omega^2 t}]
+    = \mathrm{e}^{\frac{t^2}{2}} \varphi(x) * K(x,t) 
+    \\
+    & = \frac{1}{2} \sqrt{\frac{1}{\pi t}} \mathrm{e}^{\frac{t^2}{2}} \int_{-\infty}^{+\infty} \varphi(\xi) \mathrm{e}^{-\frac{(x-\xi)^2}{4t}} \, d\xi 
+    \notag
+  \end{aligned}
+\end{equation}
+
+
+

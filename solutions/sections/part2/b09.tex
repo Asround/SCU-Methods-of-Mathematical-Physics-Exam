@@ -1,0 +1,56 @@
+%--------------------------------------------- 9 ----------------------------------------------------
+\newpage
+\noindent \textcolor[RGB]{153,76,0}{ 9. 证明: 其中$a,b,n\in\mathbb{R}$且$a>b>0,\,n>0$}
+\[ \color[RGB]{153,76,0}
+\int _ {0}^ {\pi }  \frac {\cos (nx)}{a-b\cos (x)}  \mathrm{d}x= \frac {\pi }{\sqrt {a^ {2}-b^ {2}}}  \bigg(  \frac {a-\sqrt {a^ {2}-b^ {2}}}{b}  \bigg)^{n}
+\]
+证明:
+\begin{equation}
+  \begin{aligned}
+    I = \int _ {0}^ {\pi }  \frac {\cos (nx)}{a-b\cos (x)}  \mathrm{d}x = \frac{1}{2}\int _ {0}^ {2\pi }  \frac {\cos (nx)}{a-b\cos (x)}  \mathrm{d}x
+      & = \frac{1}{2}\mathrm{Re}\bigg[\int _ {0}^ {2\pi }  \frac {\cos (nx)}{a-b\cos (x)}  \mathrm{d}x \color{blue} + \int _ {0}^ {2\pi }  \frac {i\sin (nx)}{a-b\cos (x)}  \mathrm{d}x \color{black}\bigg]
+      \\
+      & = \frac{1}{2}\mathrm{Re}\bigg[ \int _ {0}^ {2\pi }  \frac {\mathrm{e}^{inx}}{a-b\cos (x)}  \mathrm{d}x \bigg] 
+      \triangleq \frac{1}{2}\mathrm{Re}[I_1]
+    \notag
+  \end{aligned}
+\end{equation}
+令$ z=\mathrm{e}^{ix} $, 则$ \mathrm{d}x = \frac{\mathrm{d}z}{iz} $, 带入$ I_1 $中:
+\begin{equation}
+  \begin{aligned}
+    I_1 = \oint_{|z|=1}\frac{z^n}{a-\frac{b}{2}(z+z^{-1})}\frac{\mathrm{d}z}{iz}
+        = \frac{i}{2}\oint_{|z|=1}\frac{z^n}{bz^2-2az+b}\mathrm{d}z
+    \notag
+  \end{aligned}
+\end{equation}
+对分母二次多项式, 由于$a>b$, 有$\upDelta=4(a^2-b^2)>0$, 则有两相异实根:
+\[
+z_1=\frac{a+\sqrt{a^2-b^2}}{b}\in(1,+\infty),\quad z_1=\frac{a-\sqrt{a^2-b^2}}{b}\in(0,1)
+\]
+由留数定理, 不难求解出$I_1$:
+\begin{equation}
+  \begin{aligned}
+    & I_1 = \frac{i}{2} \cdot 2\pi i \mathrm{Res}\bigg[ \frac{z^n}{bz^2-2az+b} ,z_2 \bigg] 
+        =\frac{2\pi}{\sqrt{a^2-b^2}}\frac{\big(a-\sqrt{a^2-b^2}\big)^n}{b^n}
+        \\
+    & I=\frac{1}{2}\mathrm{Re}[I_1] = \frac{\pi}{\sqrt{a^2-b^2}}\frac{\big(a-\sqrt{a^2-b^2}\big)^n}{b^n}.\;\text{即得证.}
+    \notag
+  \end{aligned}
+\end{equation}
+\textcolor{blue}{注一: 一般的有理三角积分做法应该以一大题4小题中的(4)问为主, 本题属于另一种类型的题目. 
+如果同样采用前面的做法, 会遇到分母$z=0$的高阶极点难以求解的困难. 对于这种问题, 较好的做法是添加正弦项凑出欧拉公式(以规避高阶极点).
+}
+
+\noindent \textcolor{blue}{注二: 本题做了一定的简化, 实际上对于参数的限制在一开始是未加入的. 
+喜欢挑战的读者可以自行思考应当如何讨论各种情况.(本题的简化将题目几乎变为最简单的一类)
+}
+%--------------------------------------------- 10 ----------------------------------------------------
+
+
+% 本来计划出10个题凑整的, 但实在不想写了...
+% 而且要出的话应该多出方程方面的题. 课程安排方面这部分内容也没学多少, 就更难出了(我不是很想出太多类似于第4题那种本身难度在微积分部分的题的)
+% 遂摆
+
+% 但话又说回来, 前面是11个题, 这里9个, 加起来不也凑整了么
+% so clever 
+

@@ -1,0 +1,66 @@
+%--------------------------------------------- 8 ----------------------------------------------------
+\newpage
+\noindent \textcolor[RGB]{153,76,0}{8. 用复变函数的方法求解定积分问题:}
+\begin{equation}\color[RGB]{153,76,0}
+	\int_0^{2\pi}\mathrm{e}^{\sin{nx}}\{\sin[x-\cos(nx)]\}\mathrm{d}x,n\in \mathbb{Z}
+	\notag
+\end{equation}
+\noindent 解：
+
+为求解原积分 \( I_1 \)，首先求解积分 \( I_2 \)，再利用 \( I_1, I_2 \) 关系求解 \( I_1 \)：
+\[
+I_2 = \int_0^{2\pi} \mathrm{e}^{-i\mathrm{e}^{inx}} \mathrm{e}^{ix} \, \mathrm{d}x, \quad n \in \mathbb{Z},\;
+I_1 = \mathrm{Im}[I_2].
+\]
+
+令 \( z = \mathrm{e}^{ix} \)，则 \( \mathrm{d}x = \mathrm{d}z / iz \)，积分转换为：
+\[
+I_2 = \oint_{|z|=1} \mathrm{e}^{-iz^n} z \frac{\mathrm{d}z}{iz} = \oint_{|z|=1} -i \mathrm{e}^{-iz^n} \, \mathrm{d}z, \quad n \in \mathbb{Z}.
+\]
+
+根据 \( n \) 的取值不同，被积函数的解析性不同，分情况讨论：
+
+\noindent 1. 当 \( n > 0 \) 时：
+   被积函数为解析函数，由 Cauchy 积分定理：
+   \[
+   I_2 = 0, \quad \therefore I_1 = \mathrm{Im}[I_2] = 0
+   \]
+
+\noindent 2. 当 \( n = -1 \) 时：
+   \( z = 0 \) 为被积函数的本性奇点。展开为洛朗级数：
+   \[
+    -i\mathrm{e}^{-iz^{-1}}=
+    -i\sum_{n=0}^{+\infty}\frac{(-i\frac{1}{z})^n}{n!}=
+    -i(1+\frac{-iz^{-1}}{1!}+\frac{i^2z^{-2}}{2!}+...)
+   \]
+   其留数为：
+   \[
+   \mathrm{Res}[-i\mathrm{e}^{-iz^{-1}}, 0] = (-i)^2 = -1.
+   \]
+   由留数定理：
+   \[
+   I_2 = 2\pi i \, \mathrm{Res}[-i\mathrm{e}^{-iz^{-1}}, 0] = -2\pi i, \quad \therefore I_1 = \mathrm{Im}[I_2] = -2\pi.
+   \]
+
+\noindent 3. 当 \( n < 0 \) 且 \( n \neq -1 \) 时：
+   \( z = 0 \) 仍为本性奇点，展开为洛朗级数：
+   \[
+    -i\mathrm{e}^{-iz^{-n}}=
+    -i\sum_{k=0}^{+\infty}\frac{(-i\frac{1}{z^n})^k}{k!}=
+    -i(1+\frac{-iz^{-n}}{1!}+\frac{i^2z^{-2n}}{2!}+...)
+   \]
+   不存在负一次项，故留数为：
+   \[
+   \mathrm{Res}[-i\mathrm{e}^{-iz^{-n}}, 0] = 0, \quad \therefore I_2 = 0, \quad \therefore I_1 = \mathrm{Im}[I_2] = 0.
+   \]
+
+综上所述：
+\[
+\int_0^{2\pi} \mathrm{e}^{\sin{nx}} \{\sin[x - \cos(nx)]\} \, \mathrm{d}x =
+\begin{cases}
+-2\pi &, n = -1 \\
+0 &, n \in \mathbb{Z} \text{ 且 } n \neq -1
+\end{cases}
+\]
+\textcolor{blue}{注: 最开始$I_1$与$I_2$的关系这一步, 实际上是用了凑欧拉公式的方法, 可以参考附加题9.的第一步变换(“拓展延申”部分也会给出说明)}
+

@@ -1,0 +1,98 @@
+% 7 -------------------------------------------------------------------------------
+\noindent \textcolor[RGB]{153,76,0}{7.按照题目要求证明:}
+
+\textcolor[RGB]{153,76,0}{(1)写出Fourier变换的定义式(忽略变换条件),并证明Fourier变换对:}
+\begin{equation}
+  \color[RGB]{153,76,0}
+    \begin{aligned}
+        &(a):\quad f(t)\mathrm{e}^{i\omega_0 t} \stackrel{\mathcal{F}} \longleftrightarrow F(\omega-\omega_0)
+		\\
+		&(b):\quad f(t-t_0) \stackrel{\mathcal{F}} \longleftrightarrow \mathrm{e}^{-it_0\omega}F(\omega)
+		\notag
+    \end{aligned} 
+\end{equation}
+
+\noindent 解:
+
+\noindent Fourier变换定义式:
+\begin{equation}
+  \begin{aligned}
+    \int_{-\infty}^{+\infty}f(t)\mathrm{e}^{-i\omega t}\,\mathrm{d}t \triangleq F(\omega)
+    \notag
+  \end{aligned}
+\end{equation}
+\newpage
+\noindent (a)证明:
+\begin{equation}
+  \begin{aligned}
+    \int_{-\infty}^{+\infty}\big[f(t)\mathrm{e}^{i\omega_0 t}\big]\mathrm{e}^{-i\omega t}\,\mathrm{d}t 
+    = \int_{-\infty}^{+\infty}f(t)\mathrm{e}^{-i(\omega-\omega_0) t}\,\mathrm{d}t
+    = F(\omega-\omega_0)
+    \notag
+  \end{aligned}
+\end{equation}
+(b)
+\noindent 证明:
+
+\noindent 令$\tau=t-t_0$, 则
+\begin{equation}
+  \begin{aligned}
+    \int_{-\infty}^{+\infty}f(t-t_0)\mathrm{e}^{-i\omega t}\,\mathrm{d}t = 
+    \int_{-\infty}^{+\infty}f(\tau)\mathrm{e}^{-i\omega (\tau+t_0)}\,\mathrm{d}\tau = 
+    \int_{-\infty}^{+\infty}f(\tau)\mathrm{e}^{-i\omega \tau}\cdot \mathrm{e}^{-i\omega t_0}\,\mathrm{d}\tau = 
+    \mathrm{e}^{-i\omega t_0}\bigg[\int_{-\infty}^{+\infty}f(\tau)\mathrm{e}^{-i\omega \tau}\,\mathrm{d}\tau\bigg] = 
+    \mathrm{e}^{-i\omega t_0}F(\omega)
+    \notag
+  \end{aligned}
+\end{equation}
+
+
+\textcolor[RGB]{153,76,0}{(2)写出Laplace变换的定义式(忽略变换条件),并证明Laplace变换对:}
+\begin{equation}
+  \color[RGB]{153,76,0}
+    \begin{aligned}
+        &(a):\quad f(t-t_0)H(t-t_0) \stackrel{\mathscr{L}}{\longleftrightarrow} \mathrm{e}^{-st_0}F(s)
+		\\
+		&(b):\quad f'(t) \stackrel{\mathscr{L}} \longleftrightarrow sF(s)-f(0)
+		\notag
+    \end{aligned} 
+\end{equation}
+解:
+
+\noindent Laplace变换定义式:
+\begin{equation}
+  \begin{aligned}
+    \int_{0}^{+\infty}f(t)\mathrm{e}^{-st}\,\mathrm{d}t \triangleq F(s)
+    \notag
+  \end{aligned}
+\end{equation}
+(a)证明:
+
+\noindent 令$\tau=t-t_0$,则
+\begin{equation}
+  \begin{aligned}
+    \int_{0}^{+\infty}f(t-t_0)H(t-t_0)\mathrm{e}^{-st}\,\mathrm{d}t = 
+    \int_{0}^{+\infty}f(\tau)H(\tau)\mathrm{e}^{-s (\tau+t_0)}\,\mathrm{d}\tau = 
+    \mathrm{e}^{-st_0}\bigg[\int_{0}^{+\infty}f(\tau)\mathrm{e}^{-s \tau}\,\mathrm{d}\tau\bigg] = 
+    \mathrm{e}^{-st_0}F(s)
+    \notag
+  \end{aligned}
+\end{equation}
+(b)
+\noindent 证明:
+\begin{equation}
+  \begin{aligned}
+    \int_{0}^{+\infty}f'(t)\mathrm{e}^{-st}\,\mathrm{d}t & = 
+    f(t)\mathrm{e}^{-st}\bigg|_0^{+\infty}-\int_0^{+\infty} f(t)\big( \mathrm{e}^{-st} \big)'\,\mathrm{d}t
+    \\
+    & = \big[ \lim_{t\to +\infty}f(t)\mathrm{e}^{-st} - f(0) \big] + s\int_0^{+\infty} f(t)\mathrm{e}^{-st}\,\mathrm{d}t
+    \\
+    & = sF(s) - 0 \quad(\mathrm{Re}(s)=\beta>c)
+    \notag
+  \end{aligned}
+\end{equation}
+\textcolor{blue}{注: $\lim_{t\to +\infty}f(t)\mathrm{e}^{-st} =0 $的说明:}
+
+\textcolor{blue}{$\because\; |f(t)|\leq M\mathrm{e}^{ct},\,$}
+\textcolor{blue}{$\therefore |f(t)\mathrm{e}^{-st}|\leq M\mathrm{e}^{ct}\mathrm{e}^{-\beta t}$}
+\textcolor{blue}{$=M\mathrm{e}^{-(\beta-c)t} \xrightarrow{t\to +\infty}  0 $}

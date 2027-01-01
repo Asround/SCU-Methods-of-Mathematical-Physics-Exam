@@ -1,0 +1,22 @@
+%--------------------------------------------- 2----------------------------------------------------
+\noindent \textcolor[RGB]{153,76,0}{2.函数$f(z)=\dfrac{z^{2m}}{1+z^m},\; m\in \mathrm{N}^+$,\;
+求该函数在开平面上各孤立奇点的留数.}
+
+\noindent 解:
+
+\noindent 易知孤立奇点： $ z_k = \mathrm{e}^{\frac{(2k+1)\pi i}{m}}, \quad k = 0,1,\dots,m-1 $
+
+\noindent
+\quad $\text{Res}\big[f(z),z_k\big] = \left. \frac{z^{2m}}{m z^{m-1}} \right|_{z = z_k} = \left. \frac{z \cdot z^{2m}}{m z^m} \right|_{z = z_k} = -\frac{z_k}{m}, \quad k = 0,1,\dots,m-1$
+
+\noindent
+$\therefore \quad \frac{z^{2m}}{1 + z^m} = z^m \sum_{n=0}^{+\infty} (-1)^n z^{-mn} = \sum_{n=-1}^{+\infty} (-1)^{n+1} z^{-mn}, \quad 1 < |z| < +\infty$
+
+\noindent
+$\therefore \quad \text{Res}\big[f(z),\infty\big] = -c_{-1} = 
+\begin{cases} 
+-1, & m=1, \\ 
+0, & m \neq 1.
+\end{cases}$
+
+

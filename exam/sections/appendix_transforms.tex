@@ -1,0 +1,43 @@
+\newpage %------------------------给出可能用到的积分变换---------------------------------
+\section*{\hspace{0cm} 附.参考积分变换}
+\vspace*{0pt}
+\noindent \large{($\mathbb{I}$)Fourier变换部分:}
+
+\Large{
+	\begin{equation}
+		\begin{aligned}
+			e^{-at^2} \stackrel{\mathcal{F}}{\longleftrightarrow} \sqrt{\dfrac{\pi}{a}} e^{-\frac{\omega^2}{4a}} &\qquad 
+			\dfrac{1}{2\sqrt{a\pi}}e^{-\frac{t^2}{4a}} \stackrel{\mathcal{F}}{\longleftrightarrow} e^{-a\omega^2}
+			\\ \\
+			H(a-|t|) \stackrel{\mathcal{F}}{\longleftrightarrow} \dfrac{2\sin{a\omega}}{\omega} & \qquad
+			\dfrac{\sin{at}}{\pi t} \stackrel{\mathcal{F}}{\longleftrightarrow} H(a-|\omega|)
+			\\ \\
+			e^{-at}H(t) \stackrel{\mathcal{F}}{\longleftrightarrow} \dfrac{1}{a+i\omega} & \qquad
+			\dfrac{1}{a-it} \stackrel{\mathcal{F}}{\longleftrightarrow} 2\pi e^{-a\omega}H(\omega)
+			\\ \\
+			e^{-a|t|} \stackrel{\mathcal{F}}{\longleftrightarrow} \dfrac{2a}{\omega^2+a^2} & \qquad
+			\dfrac{a}{\pi(t^2+a^2)} \stackrel{\mathcal{F}}{\longleftrightarrow} e^{-a|\omega|}
+			\notag
+		\end{aligned}
+	\end{equation}
+}
+
+
+\noindent \large{($\mathbb{II}$)Laplace变换部分:}$(a>0)$
+
+\Large{
+	\begin{equation}
+		\begin{aligned}
+				\cos{kt} & \stackrel{\mathcal{L}}{\longleftrightarrow} \dfrac{s}{s^2+k^2}
+				\\ 
+				\sin{kt} & \stackrel{\mathcal{L}}{\longleftrightarrow} \dfrac{k}{s^2+k^2}
+				\\ \\
+ 				\dfrac{1}{\sqrt{\pi t}}e^{-\frac{a^2}{4t}} & \stackrel{\mathcal{L}}{\longleftrightarrow} \dfrac{e^{-a \sqrt{s}}}{\sqrt{s}}
+				\\ \\
+				\dfrac{a}{2\sqrt{\pi t^3}}e^{-\frac{a^2}{4t}} & \stackrel{\mathcal{L}}{\longleftrightarrow} e^{-a\sqrt{s}}
+				\\ \\
+				erfc(\dfrac{a}{2\sqrt{t}}) & \stackrel{\mathcal{L}}{\longleftrightarrow} \dfrac{1}{s}e^{-a\sqrt{s}}
+				\notag
+		\end{aligned}
+	\end{equation}
+}

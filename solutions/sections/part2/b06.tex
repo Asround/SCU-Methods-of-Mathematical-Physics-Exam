@@ -1,0 +1,53 @@
+%--------------------------------------------- 6 ----------------------------------------------------
+\noindent \textcolor[RGB]{153,76,0}{6.将解答题第10题中边界条件修改为:$u(x,y)=\varphi(x),\,x=y$并在10题求解的基础上计算该情况下的解.}
+
+\noindent 解:
+\[
+G(M;M_0)=G(x, y; \xi, \eta) = \frac{1}{4\pi} \ln \frac{(x - \eta)^2 + (y - \xi )^2}{(x - \xi)^2 + (y - \eta)^2} 
+=\frac{1}{4\pi} \big\{ \ln[ (x - \eta)^2 + (y - \xi )^2 ] - \ln[ (x - \xi)^2 + (y - \eta)^2 ] \big\}
+\]
+\noindent 补充计算$G(x,y;\xi,\eta)$的方向导数即可.
+\begin{equation}
+  \begin{aligned}
+    \frac{\partial_0 G(M; M_0)}{\partial_0 \overrightarrow{n}} = \big(G_\xi \cos\alpha + G_\eta \cos\beta \big)\Big|_{\xi=\eta}
+    \notag
+  \end{aligned}
+\end{equation}
+其中$\cos\alpha,\,\cos\beta$是边界外法线方向导数的方向余弦, 满足:$ \cos\alpha =-\frac{\sqrt{2}}{2},\cos\beta= \frac{\sqrt{2}}{2}$.
+
+\noindent 先计算 \(G_\xi\) 和 \(G_\eta\)：
+\[
+G_\xi 
+= \frac{\partial G}{\partial \xi} 
+= \frac{1}{4\pi} \left\{ \frac{-2(y - \xi)}{(x - \eta)^2 + (y - \xi)^2} - 
+\frac{-2(x - \xi)}{(x - \xi)^2 + (y - \eta)^2} \right\},
+\]
+\[
+G_\eta 
+= \frac{\partial G}{\partial \eta} 
+= \frac{1}{4\pi} \left\{ \frac{-2(x - \eta)}{(x - \eta)^2 + (y - \xi)^2} 
+- \frac{-2(y - \eta)}{(x - \xi)^2 + (y - \eta)^2} \right\}.
+\]
+代入边界条件 \(\xi = \eta\)，化简方向导数：
+\[
+\frac{\partial_0 G}{\partial_0 \overrightarrow{n}} \Big|_{\xi = \eta} 
+= \frac{1}{\sqrt{2}} \left( -G_\xi + G_\eta \right) \Big|_{\xi = \eta} 
+= \frac{\sqrt{2}}{2\pi}\cdot \frac{y-x}{(x-\xi)^2+(y-\xi^2)}
+\]
+并由于$\mathrm{d}S_0=\sqrt{1+(\frac{\mathrm{d}(\xi-\eta)}{\mathrm{d}\xi})^2}\cdot\mathrm{d}\xi=\sqrt{2}\mathrm{d}\xi$, 则边界线积分为：
+\[
+-\iint_{\partial \upOmega} \frac{\partial_0 G}{\partial_0 \overrightarrow{n}} \varphi(M_0) \, \mathrm{d}S_0 
+= \int_{-\infty}^{+\infty} \frac{\sqrt{2}}{2\pi}\cdot \frac{x-y}{(x-\xi)^2+(y-\xi^2)}\cdot\varphi(\xi)\sqrt{2}\mathrm{d}\xi
+= \frac{x-y}{\pi}\int_{-\infty}^{+\infty} \frac{\varphi(\xi)\mathrm{d}\xi}{(x-\xi)^2+(y-\xi^2)}
+\]
+最终解为：
+\[
+u(x, y) = \frac{x-y}{\pi}\int_{-\infty}^{+\infty} \frac{\varphi(\xi)\mathrm{d}\xi}{(x-\xi)^2+(y-\xi^2)} 
++ \frac{1}{4\pi} \int_{-\infty}^{x} \mathrm{d}\eta \int_{-\infty}^{+\infty} \ln \frac{(x - \eta)^2 + (y - \xi )^2}{(x - \xi)^2 + (y - \eta)^2} f(\xi, \eta) \, \mathrm{d}\xi
+\]
+\textcolor{blue}{注: 理论上可以使用坐标变换将本问题的半平面转化为$\{(x,y)|y>0\}$的上半平面(当然也可为下半平面).
+这样就是课程中作业的一道题目了. 这种方法的最大优势就是求解方向导数时十分简单, 只需要对变换后得到的$G(M';M_0')$对$-\eta'$求导(下半平面则对$\eta'$求导), 并带入$\eta'=0$即可.
+但需要注意合理正确地进行坐标变换和逆变换, 不然也容易出错.(本解析不再给出这种做法)
+}
+%------
+
