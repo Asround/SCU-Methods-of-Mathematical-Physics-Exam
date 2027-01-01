@@ -20,14 +20,14 @@ f(z) = z \sum_{k=0}^{+\infty} (-1)^k z^k \sum_{m=0}^{+\infty} \frac{z^{-m}}{m!} 
 
 令幂次 \( n = k - m + 1 \in \mathbb{Z} \)，则 \( m = k - n + 1 \geq 0 \) 且 \( k \geq 0 \)，即 \( k \geq \max(0, n-1) \)：
 
-- 当 \( n \geq 1 \) 时，\( k \geq n - 1 \)，正幂项部分为
+\noindent (1) 当 \( n \geq 1 \) 时，\( k \geq n - 1 \)，正幂项部分为
 \[
 \sum_{n=1}^{+\infty} \left(\sum_{k=n-1}^{+\infty} \frac{(-1)^k}{(k-n+1)!}\right) z^{n}
 = \sum_{n=1}^{+\infty} (-1)^{n-1}\mathrm{e}^{-1} z^{n}
 \]
 （其中令 \( j = k - n + 1 \)，有 \( \sum_{j=0}^{+\infty}\frac{(-1)^j}{j!}=\mathrm{e}^{-1} \)）。
 
-- 当 \( n \leq 0 \) 时，令 \( p = -n \geq 0 \)，则 \( k \geq 0 \) 且 \( m = k + p + 1 \)，非正幂项部分为
+\noindent (2) 当 \( n \leq 0 \) 时，令 \( p = -n \geq 0 \)，则 \( k \geq 0 \) 且 \( m = k + p + 1 \)，非正幂项部分为
 \[
 \sum_{p=0}^{+\infty} \left(\sum_{k=0}^{+\infty} \frac{(-1)^k}{(k+p+1)!}\right) z^{-p}
 \]

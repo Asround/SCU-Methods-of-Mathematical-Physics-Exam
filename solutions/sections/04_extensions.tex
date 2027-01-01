@@ -79,18 +79,17 @@
 \end{equation}
 先在实轴 $z=x\in\mathbb{R}$ 上分别取上面幂级数的实部和虚部, 得到 $f(x)$ 和 $g(x)$ 的幂级数展开; 再由解析函数的唯一性定理将 $x$ 延拓为复变量 $z$, 即可得到 $f(z)$ 和 $g(z)$ 在全复平面上的泰勒展式. (后续步骤见解析, 略)
 
+\vspace*{8pt}
 \noindent 4.附加题8.中$I_1,I_2$的关系说明(凑欧拉公式)
 
-记$f(x)=\mathrm{e}^{\sin{nx}}\{\sin[x-\cos(nx)]\},\,
+\noindent 记$f(x)=\mathrm{e}^{\sin{nx}}\{\sin[x-\cos(nx)]\},\,
 g(x)=\mathrm{e}^{\sin{nx}}\{\cos[x-\cos(nx)]\},\,
-h(x)=\mathrm{e}^{-i\mathrm{e}^{inx}} \mathrm{e}^{ix}$
+h(x)=\mathrm{e}^{-i\mathrm{e}^{inx}} \mathrm{e}^{ix}$, 则
 \begin{equation}
   \begin{aligned} 
-    g(x)+if(x)=\mathrm{e}^{\sin{nx}}\cdot \mathrm{e}^{i(x-\cos(nx))} & = \mathrm{e}^{-i\left[ \cos(nx) + i\sin(nx)\right]} \cdot \mathrm{e}^{ix} 
+    g(x)+if(x)=\mathrm{e}^{\sin{nx}}\cdot \mathrm{e}^{i(x-\cos(nx))} & = \mathrm{e}^{-i\left[ \cos(nx) + i\sin(nx)\right]} \cdot \mathrm{e}^{ix} = \mathrm{e}^{-i\mathrm{e}^{inx}} \cdot \mathrm{e}^{ix} =h(x)
     \\
-    & = \mathrm{e}^{-i\mathrm{e}^{inx}} \cdot \mathrm{e}^{ix} =h(x)
-    \\
-    \therefore \; I_1=\int_0^{2\pi} f(x)\,\mathrm{d}x = \mathrm{Im}\left[ \int_0^{2\pi} h(x)\,\mathrm{d}x \right] =\mathrm{Im}\left[ I_2 \right]
+    \therefore \; I_1=\int_0^{2\pi} f(x)\,\mathrm{d}x & = \mathrm{Im}\left[ \int_0^{2\pi} h(x)\,\mathrm{d}x \right] =\mathrm{Im}\left[ I_2 \right]
     \notag
   \end{aligned}
 \end{equation}

@@ -1,7 +1,9 @@
 % 7 -------------------------------------------------------------------------------
+\newpage
 \noindent \textcolor[RGB]{153,76,0}{7.按照题目要求证明:}
 
 \textcolor[RGB]{153,76,0}{(1)写出Fourier变换的定义式(忽略变换条件),并证明Fourier变换对:}
+\vspace*{-6pt}
 \begin{equation}
   \color[RGB]{153,76,0}
     \begin{aligned}
@@ -11,18 +13,12 @@
 		\notag
     \end{aligned} 
 \end{equation}
+\vspace*{-6pt}
 
-\noindent 解:
+\noindent 解: Fourier变换定义式: $\displaystyle \int_{-\infty}^{+\infty}f(t)\mathrm{e}^{-i\omega t}\,\mathrm{d}t \triangleq F(\omega)$
 
-\noindent Fourier变换定义式:
-\begin{equation}
-  \begin{aligned}
-    \int_{-\infty}^{+\infty}f(t)\mathrm{e}^{-i\omega t}\,\mathrm{d}t \triangleq F(\omega)
-    \notag
-  \end{aligned}
-\end{equation}
-\newpage
 \noindent (a)证明:
+\vspace*{-6pt}
 \begin{equation}
   \begin{aligned}
     \int_{-\infty}^{+\infty}\big[f(t)\mathrm{e}^{i\omega_0 t}\big]\mathrm{e}^{-i\omega t}\,\mathrm{d}t 
@@ -31,23 +27,22 @@
     \notag
   \end{aligned}
 \end{equation}
-(b)
-\noindent 证明:
-
-\noindent 令$\tau=t-t_0$, 则
+\vspace*{-6pt}
+\noindent (b)证明: 令$\tau=t-t_0$, 则
+\vspace*{-6pt}
 \begin{equation}
   \begin{aligned}
-    \int_{-\infty}^{+\infty}f(t-t_0)\mathrm{e}^{-i\omega t}\,\mathrm{d}t = 
+    \int_{-\infty}^{+\infty}f(t-t_0)\mathrm{e}^{-i\omega t}\,\mathrm{d}t & = 
     \int_{-\infty}^{+\infty}f(\tau)\mathrm{e}^{-i\omega (\tau+t_0)}\,\mathrm{d}\tau = 
-    \int_{-\infty}^{+\infty}f(\tau)\mathrm{e}^{-i\omega \tau}\cdot \mathrm{e}^{-i\omega t_0}\,\mathrm{d}\tau = 
-    \mathrm{e}^{-i\omega t_0}\bigg[\int_{-\infty}^{+\infty}f(\tau)\mathrm{e}^{-i\omega \tau}\,\mathrm{d}\tau\bigg] = 
+    \int_{-\infty}^{+\infty}f(\tau)\mathrm{e}^{-i\omega \tau}\cdot \mathrm{e}^{-i\omega t_0}\,\mathrm{d}\tau \\
+    & = \mathrm{e}^{-i\omega t_0}\bigg[\int_{-\infty}^{+\infty}f(\tau)\mathrm{e}^{-i\omega \tau}\,\mathrm{d}\tau\bigg] = 
     \mathrm{e}^{-i\omega t_0}F(\omega)
     \notag
   \end{aligned}
 \end{equation}
 
-
-\textcolor[RGB]{153,76,0}{(2)写出Laplace变换的定义式(忽略变换条件),并证明Laplace变换对:}
+\noindent \textcolor[RGB]{153,76,0}{(2)写出Laplace变换的定义式(忽略变换条件),并证明Laplace变换对:}
+\vspace*{-6pt}
 \begin{equation}
   \color[RGB]{153,76,0}
     \begin{aligned}
@@ -57,18 +52,12 @@
 		\notag
     \end{aligned} 
 \end{equation}
-解:
+\vspace*{-6pt}
 
-\noindent Laplace变换定义式:
-\begin{equation}
-  \begin{aligned}
-    \int_{0}^{+\infty}f(t)\mathrm{e}^{-st}\,\mathrm{d}t \triangleq F(s)
-    \notag
-  \end{aligned}
-\end{equation}
-(a)证明 ($t_0>0$):
+\noindent 解: Laplace变换定义式: $\displaystyle \int_{0}^{+\infty}f(t)\mathrm{e}^{-st}\,\mathrm{d}t \triangleq F(s)$
 
-\noindent 令$\tau=t-t_0$, 则
+\noindent (a)证明 ($t_0>0$): 令$\tau=t-t_0$, 则
+\vspace*{-6pt}
 \begin{equation}
   \begin{aligned}
     \int_{0}^{+\infty}f(t-t_0)H(t-t_0)\mathrm{e}^{-st}\,\mathrm{d}t & = 
@@ -78,8 +67,9 @@
     \notag
   \end{aligned}
 \end{equation}
-(b)
-\noindent 证明:
+\vspace*{-6pt}
+\noindent (b)证明:
+\vspace*{-6pt}
 \begin{equation}
   \begin{aligned}
     \int_{0}^{+\infty}f'(t)\mathrm{e}^{-st}\,\mathrm{d}t & = 
@@ -91,8 +81,4 @@
     \notag
   \end{aligned}
 \end{equation}
-\textcolor{blue}{注: $\lim_{t\to +\infty}f(t)\mathrm{e}^{-st} =0 $的说明:}
-
-\textcolor{blue}{$\because\; |f(t)|\leq M\mathrm{e}^{ct},\,$}
-\textcolor{blue}{$\therefore |f(t)\mathrm{e}^{-st}|\leq M\mathrm{e}^{ct}\mathrm{e}^{-\beta t}$}
-\textcolor{blue}{$=M\mathrm{e}^{-(\beta-c)t} \xrightarrow{t\to +\infty}  0 $}
+\noindent \textcolor{blue}{注: $\lim_{t\to +\infty}f(t)\mathrm{e}^{-st} =0$ 的说明: $\because |f(t)|\leq M\mathrm{e}^{ct},\;\therefore |f(t)\mathrm{e}^{-st}|\leq M\mathrm{e}^{ct}\mathrm{e}^{-\beta t}=M\mathrm{e}^{-(\beta-c)t}\xrightarrow{t\to+\infty}0$.}

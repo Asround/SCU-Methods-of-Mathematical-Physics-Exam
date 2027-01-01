@@ -1,5 +1,5 @@
 %--------------------------------------------- 9 ----------------------------------------------------
-\newpage
+\vspace*{10pt}
 \noindent \textcolor[RGB]{153,76,0}{ 9. 证明: 其中$a,b\in\mathbb{R}$且$a>b>0,\,n\in\mathbb{Z}^+$}
 \[ \color[RGB]{153,76,0}
 \int _ {0}^ {\pi }  \frac {\cos (nx)}{a-b\cos (x)}  \mathrm{d}x= \frac {\pi }{\sqrt {a^ {2}-b^ {2}}}  \bigg(  \frac {a-\sqrt {a^ {2}-b^ {2}}}{b}  \bigg)^{n}
@@ -31,12 +31,12 @@ z_1=\frac{a+\sqrt{a^2-b^2}}{b}\in(1,+\infty),\quad z_2=\frac{a-\sqrt{a^2-b^2}}{b
 由留数定理（单位圆内仅有简单极点 $z_2$）, 不难求解出$I_1$:
 \begin{equation}
   \begin{aligned}
-    & I_1 = 2i \cdot 2\pi i\,\mathrm{Res}\bigg[ \frac{z^n}{bz^2-2az+b} ,z_2 \bigg] 
-        = -4\pi \cdot \frac{z_2^n}{b(z_2-z_1)}
-        = -4\pi \cdot \frac{z_2^n}{-2\sqrt{a^2-b^2}}
+    I_1 & = 2i \cdot 2\pi i\,\mathrm{Res}\bigg[ \frac{z^n}{bz^2-2az+b} ,z_2 \bigg] 
+        = -4\pi \cdot \frac{z_2^n}{b(z_2-z_1)} \\
+        & = -4\pi \cdot \frac{z_2^n}{-2\sqrt{a^2-b^2}}
         = \frac{2\pi}{\sqrt{a^2-b^2}}\frac{\big(a-\sqrt{a^2-b^2}\big)^n}{b^n}
         \\
-    & I=\frac{1}{2}\mathrm{Re}[I_1] = \frac{\pi}{\sqrt{a^2-b^2}}\frac{\big(a-\sqrt{a^2-b^2}\big)^n}{b^n}.\;\text{即得证.}
+    I & = \frac{1}{2}\mathrm{Re}[I_1] = \frac{\pi}{\sqrt{a^2-b^2}}\frac{\big(a-\sqrt{a^2-b^2}\big)^n}{b^n}.\;\text{即得证.}
     \notag
   \end{aligned}
 \end{equation}

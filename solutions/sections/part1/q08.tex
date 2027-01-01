@@ -94,11 +94,11 @@
 \noindent 由齐次化原理, 其解易知为:
 \begin{equation}
   \begin{aligned}
-    v_2(x,t) & = \sum_{k=1}^{+\infty}\int_0^t \frac{2(-1)^k}{k\pi}f'(\tau) \mathrm{e}^{-d_k(t-\tau)} \sin{\frac{k\pi x}{l}}\mathrm{d}\tau
+    v_2(x,t) & = \sum_{k=1}^{+\infty}\int_0^t \frac{2(-1)^k}{k\pi}f'(\tau) \mathrm{e}^{-d_k(t-\tau)} \sin{\frac{k\pi x}{l}}\,\mathrm{d}\tau
     \\
     & = \sum_{k=1}^{+\infty} \frac{2(-1)^k}{k\pi} f(t) \sin{\frac{k\pi x}{l}} -
-    \sum_{k=1}^{+\infty} \frac{2(-1)^k}{k\pi} f(0)\mathrm{e}^{-d_kt} \sin{\frac{k\pi x}{l}} - 
-    \sum_{k=1}^{+\infty} \frac{2(-1)^k}{k\pi} d_k \bigg[ \int_0^t f(\tau) \mathrm{e}^{-d_k(t-\tau)} \mathrm{d}\tau \bigg] \sin{\frac{k\pi x}{l}}
+    \sum_{k=1}^{+\infty} \frac{2(-1)^k}{k\pi} f(0)\mathrm{e}^{-d_kt} \sin{\frac{k\pi x}{l}} \\
+    & \quad - \sum_{k=1}^{+\infty} \frac{2(-1)^k}{k\pi} d_k \bigg[ \int_0^t f(\tau) \mathrm{e}^{-d_k(t-\tau)} \,\mathrm{d}\tau \bigg] \sin{\frac{k\pi x}{l}}
     \notag
   \end{aligned}
 \end{equation}
@@ -197,18 +197,17 @@
 \textcolor{blue}{注1: 两种方法的答案看似不相同, 实则是完全一样的, 只需对法一的解进行一定变形化简即可:}
 \begin{equation}
   \begin{aligned}
-    u(x,t) =
+    u(x,t) & =
     \color{blue}\sum_{k=1}^{+\infty} \frac{2(-1)^k}{k\pi} f(t) \sin{\frac{k\pi x}{l}} + \color{black}
-    \sum_{k=1}^{+\infty} (-1)^{k+1}\frac{2k\pi a^2}{l^2} \bigg[ \int_0^t f(\tau) \mathrm{e}^{-d_k(t-\tau)} \mathrm{d}\tau \bigg] \sin{\frac{k\pi x}{l}}
-    +\color{blue} \frac{x}{l}f(t) \qquad \qquad \qquad
+    \sum_{k=1}^{+\infty} (-1)^{k+1}\frac{2k\pi a^2}{l^2} \bigg[ \int_0^t f(\tau) \mathrm{e}^{-d_k(t-\tau)} \,\mathrm{d}\tau \bigg] \sin{\frac{k\pi x}{l}}
+    +\color{blue} \frac{x}{l}f(t)
     \\
-    \color{blue}\sum_{k=1}^{+\infty} \frac{2(-1)^k}{k\pi} f(t) \sin{\frac{k\pi x}{l}} \color{black} =
+    & \color{blue}\sum_{k=1}^{+\infty} \frac{2(-1)^k}{k\pi} f(t) \sin{\frac{k\pi x}{l}} \color{black} =
     f(t) \sum_{k=1}^{+\infty} \frac{2(-1)^k}{k\pi} \sin{\frac{k\pi x}{l}} = 
     f(t)\cdot\left(-\frac{x}{l}\right) = 
     \color{blue}-\frac{x}{l}f(t)
     \\
-    \Rightarrow\; u(x,t) = \sum_{k=1}^{+\infty} (-1)^{k+1}\frac{2k\pi a^2}{l^2} \bigg[ \int_0^t f(\tau) \mathrm{e}^{-d_k(t-\tau)} \mathrm{d}\tau \bigg] \sin{\frac{k\pi x}{l}}
-    \qquad \qquad \qquad \qquad \qquad \qquad \qquad \qquad \qquad \qquad \quad 
+    \Rightarrow\; u(x,t) & = \sum_{k=1}^{+\infty} (-1)^{k+1}\frac{2k\pi a^2}{l^2} \bigg[ \int_0^t f(\tau) \mathrm{e}^{-d_k(t-\tau)} \,\mathrm{d}\tau \bigg] \sin{\frac{k\pi x}{l}}
     \notag
   \end{aligned}
 \end{equation}
