@@ -15,7 +15,7 @@
 $z_1= \frac{3}{2}\sqrt{2}+(2-\frac{3}{2}\sqrt{2})i\quad
 z_2= -\frac{3}{2}\sqrt{2}+(2+\frac{3}{2}\sqrt{2})i$
 \quad (2)
-$z=i\tan{\frac{k\pi}{3}},\;k=0,1,2,\dots \quad$
+$z=i\tan{\frac{k\pi}{3}},\;k=0,1,2$（即 $z=0,\,\pm\sqrt{3}i$）\quad
 
 \noindent (3)
 $ y(t) =[t\sin t +a\cos t+(b-a)\sin t]\mathrm{e}^t $
@@ -24,11 +24,11 @@ $ y(t) =[t\sin t +a\cos t+(b-a)\sin t]\mathrm{e}^t $
 (1)
 $a=b=1\quad$
 (2)
-$ -12z^2+4iz^3 $
+$ 4iz^3 $
 
 \noindent 4.
 (1)
-$ 18\mathrm{e}\sin 1\cdot i \quad$
+$ 18\pi\mathrm{e}\sin 1\cdot i \quad$
 (2)
 $ 0 \quad$
 (3)
@@ -44,7 +44,7 @@ $ f(z) = \sum_{n=-1}^{+\infty} \frac{i^{n}}{2^{n+1}}(z-i)^{n} \quad$
 (2)
 $f(z) = \sum_{n=-1}^{+\infty} \frac{(-i)^n}{2^{n+1}}(z+i)^{n} \quad$
 (3)
-$f(z) = \sum_{n=1}^{+\infty}\frac{(-1)^{n-1}}{z^{2n}} $
+$f(z) = \sum_{n=1}^{+\infty}\frac{2(-1)^{n-1}}{z^{2n}} $
 
 \noindent 6.
 (1)
@@ -54,7 +54,7 @@ $ \frac{1}{1-z-z^2}=1+z+2z^2+3z^3+5z^4+\cdots $
 
 \noindent 7. 见解析
 \qquad 8. $\; u(x,t) =
-\sum_{k=1}^{+\infty} (-1)^{k+1}\frac{2k\pi a^2}{l^2} \bigg[ \int_0^t f(\tau) \mathrm{e}^{-d_k(t-\tau)} \mathrm{d}\tau \bigg] \sin{\frac{k\pi x}{l}}
+\sum_{k=1}^{+\infty} (-1)^{k+1}\frac{2k\pi a^2}{l^2} \bigg[ \int_0^t f(\tau) \mathrm{e}^{-d_k(t-\tau)} \mathrm{d}\tau \bigg] \sin{\frac{k\pi x}{l}},\; d_k=\Big(\frac{k\pi a}{l}\Big)^2
 $
 
 \noindent 9.  (1)$ 
@@ -68,14 +68,14 @@ $
 $
 u(x,t) = -\frac{aC}{\sqrt{\pi}} \int_0^t \frac{1}{\sqrt{\tau}} \mathrm{e}^{-\frac{x^2}{4a^2 \tau}} \mathrm{d}\tau
 $
-\quad 10.$\; u(x, y) = \frac{1}{4\pi} \int_{-\infty}^{x} \mathrm{d}\eta \int_{-\infty}^{+\infty} \ln \frac{(x - \eta)^2 + (y - \xi )^2}{(x - \xi)^2 + (y - \eta)^2} f(\xi, \eta) \, \mathrm{d}\xi $
+\quad 10.$\; u(x, y) = -\frac{1}{4\pi} \int_{-\infty}^{+\infty} \mathrm{d}\xi \int_{-\infty}^{\xi} \ln \frac{(x - \eta)^2 + (y - \xi )^2}{(x - \xi)^2 + (y - \eta)^2} f(\xi, \eta) \, \mathrm{d}\eta $
 
-\noindent 11.$\; u(x,t) = \frac{1}{2a} \mathrm{e}^{-bt} \left\{\psi(x) * H(at - |x|)\right\} = \frac{1}{2a} \mathrm{e}^{-bt} \int_{x-at}^{x+at} \psi(\xi) \, \mathrm{d}\xi $
+\noindent 11.$\; U(x,t)=\frac{1}{2a}\mathrm{e}^{-bt}H(at-|x|)$；$u(x,t) = \frac{1}{2a} \mathrm{e}^{-bt} \int_{x-at}^{x+at} \psi(\xi) \, \mathrm{d}\xi + \frac{1}{2a}\int_0^t \mathrm{e}^{-b(t-\tau)}\int_{x-a(t-\tau)}^{x+a(t-\tau)} f(\xi,\tau)\,\mathrm{d}\xi\,\mathrm{d}\tau $
 
 \noindent 二.附加题
 
 \noindent 1. 见解析
-\qquad 2. $z_k: -z_k/m$;$\;\infty: -1,\,0 $(详见解析)
+\qquad 2. $z_k=\mathrm{e}^{\frac{(2k+1)\pi i}{m}}$ 处为 $-\frac{z_k}{m}$（$k=0,1,\dots,m-1$；闭平面补充 $\infty$ 见解析）
 \qquad 3. $f(z)=\sum_{n=0}^{+\infty} \frac{2^{\frac{n}{2}} \cos \frac{n\pi}{4}}{n!} z^n$,
 $g(z)= \sum_{n=0}^{+\infty} \frac{2^{\frac{n}{2}} \sin \frac{n\pi}{4}}{n!} z^n $
 
@@ -84,17 +84,17 @@ $g(z)= \sum_{n=0}^{+\infty} \frac{2^{\frac{n}{2}} \sin \frac{n\pi}{4}}{n!} z^n $
 
 
 \noindent 6. $
-u(x, y) = \frac{x-y}{\pi}\int_{-\infty}^{+\infty} \frac{\varphi(\xi)\mathrm{d}\xi}{(x-\xi)^2+(y-\xi^2)} 
-+ \frac{1}{4\pi} \int_{-\infty}^{x} \mathrm{d}\eta \int_{-\infty}^{+\infty} \ln \frac{(x - \eta)^2 + (y - \xi )^2}{(x - \xi)^2 + (y - \eta)^2} f(\xi, \eta) \, \mathrm{d}\xi $
+u(x, y) = \frac{x-y}{\pi}\int_{-\infty}^{+\infty} \frac{\varphi(\xi)\,\mathrm{d}\xi}{(x-\xi)^2+(y-\xi)^2} 
+- \frac{1}{4\pi} \int_{-\infty}^{+\infty} \mathrm{d}\xi \int_{-\infty}^{\xi} \ln \frac{(x - \eta)^2 + (y - \xi )^2}{(x - \xi)^2 + (y - \eta)^2} f(\xi, \eta) \, \mathrm{d}\eta $
 
 
 \noindent 7. 
 $ 0<|z|<1:\, 
-\sum_{n=1}^{\infty}\sum_{k=n-1}^{\infty} (-1)^k \cdot \frac{z^{n}}{(k-n+1)!} + \sum_{n=-1}^{\infty}\sum_{k=-n-1}^{\infty} (-1)^k \cdot \frac{z^{-n}}{(k+n+1)!}
-$
+\sum_{n=1}^{+\infty}\Big(\sum_{k=n-1}^{+\infty} \frac{(-1)^k}{(k-n+1)!}\Big) z^{n} + \sum_{p=0}^{+\infty}\Big(\sum_{k=0}^{+\infty} \frac{(-1)^k}{(k+p+1)!}\Big) z^{-p}
+$（正幂项可化简为 $\sum_{n=1}^{+\infty}(-1)^{n-1}\mathrm{e}^{-1}z^n$）
 
 $
-|z|>1:\,\sum_{k=0}^{+\infty} \sum_{m=0}^{+\infty} (-1)^k \cdot \frac{z^{-k-m}}{m!}
+1<|z|<+\infty:\,\sum_{n=0}^{+\infty} \Big(\sum_{k=0}^{n} \frac{(-1)^k}{(n-k)!}\Big) z^{-n}
 $
 
 

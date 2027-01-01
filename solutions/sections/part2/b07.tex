@@ -13,36 +13,40 @@
 
 \( f(z) \) 在复平面上有两个奇点为 \( z_1 = 0 \) 与 \( z_2 = -1 \)。以 \( z = 0 \) 为圆心且经过奇点的圆周将复平面分成两个不同的解析圆环：\( 0 < |z| < 1 \) 和 \( 1 < |z| < +\infty \)。
 
-
-\noindent $\bullet \quad 0 < |z| < 1, \quad f(z) = z \sum_{k=0}^{+\infty} (-1)^k z^k \sum_{m=0}^{+\infty} \frac{z^{-m}}{m!} = z \sum_{k=0}^{+\infty} \sum_{m=0}^{+\infty} (-1)^k \cdot \frac{z^{k-m}}{m!}$
-
-
-
-当 \( k - m = n \geq 0 \Rightarrow m = k - n \geq 0 \Rightarrow k \geq n \)，那么
+\noindent $\bullet \quad 0 < |z| < 1$：
 \[
-\sum_{k=0}^{+\infty} \sum_{m=0}^{+\infty} (-1)^k \cdot \frac{z^{k-m}}{m!} = \sum_{n=0}^{\infty} \sum_{k=n}^{+\infty} (-1)^k \cdot \frac{z^{n+1}}{(k-n)!}
+f(z) = z \sum_{k=0}^{+\infty} (-1)^k z^k \sum_{m=0}^{+\infty} \frac{z^{-m}}{m!} = \sum_{k=0}^{+\infty} \sum_{m=0}^{+\infty} \frac{(-1)^k}{m!} z^{k-m+1}
 \]
 
-当 \( k - m = -n < 0 \Rightarrow m = k + n \geq 0 \Rightarrow k \geq -n \)，那么
+令幂次 \( n = k - m + 1 \in \mathbb{Z} \)，则 \( m = k - n + 1 \geq 0 \) 且 \( k \geq 0 \)，即 \( k \geq \max(0, n-1) \)：
+
+- 当 \( n \geq 1 \) 时，\( k \geq n - 1 \)，正幂项部分为
 \[
-\sum_{k=0}^{+\infty} \sum_{m=0}^{+\infty} (-1)^k \cdot \frac{z^{k-m}}{m!} = \sum_{n=0}^{\infty} \sum_{k=-n}^{+\infty} (-1)^k \cdot \frac{z^{-n+1}}{(k+n)!}
+\sum_{n=1}^{+\infty} \left(\sum_{k=n-1}^{+\infty} \frac{(-1)^k}{(k-n+1)!}\right) z^{n}
+= \sum_{n=1}^{+\infty} (-1)^{n-1}\mathrm{e}^{-1} z^{n}
+\]
+（其中令 \( j = k - n + 1 \)，有 \( \sum_{j=0}^{+\infty}\frac{(-1)^j}{j!}=\mathrm{e}^{-1} \)）。
+
+- 当 \( n \leq 0 \) 时，令 \( p = -n \geq 0 \)，则 \( k \geq 0 \) 且 \( m = k + p + 1 \)，非正幂项部分为
+\[
+\sum_{p=0}^{+\infty} \left(\sum_{k=0}^{+\infty} \frac{(-1)^k}{(k+p+1)!}\right) z^{-p}
 \]
 
-将上面两种情况加起来，并且做指标变换有：
+将两部分相加，得在 \( 0 < |z| < 1 \) 内的洛朗展式：
 \[
-\sum_{n=0}^{\infty}\sum_{k=n}^{\infty} (-1)^k \cdot \frac{z^{n+1}}{(k-n)!} + \sum_{n=0}^{\infty}\sum_{k=-n}^{\infty} (-1)^k \cdot \frac{z^{-n+1}}{(k+n)!} 
-= \sum_{n=1}^{\infty}\sum_{k=n-1}^{\infty} (-1)^k \cdot \frac{z^{n}}{(k-n+1)!} + \sum_{n=-1}^{\infty}\sum_{k=-n-1}^{\infty} (-1)^k \cdot \frac{z^{-n}}{(k+n+1)!}
+f(z) = \sum_{n=1}^{+\infty}\left(\sum_{k=n-1}^{+\infty} \frac{(-1)^k}{(k-n+1)!}\right) z^{n}
++ \sum_{p=0}^{+\infty}\left(\sum_{k=0}^{+\infty} \frac{(-1)^k}{(k+p+1)!}\right) z^{-p}
 \]
 
-\noindent$
-\bullet \quad 1 < |z| < +\infty, \quad f(z) = \frac{1}{1+\frac{1}{z}} \cdot \mathrm{e}^{\frac{1}{z}} = \sum_{k=0}^{+\infty} (-1)^k z^{-k} \sum_{m=0}^{+\infty} \frac{z^{-m}}{m!} 
-= \sum_{k=0}^{+\infty} \sum_{m=0}^{+\infty} (-1)^k \cdot \frac{z^{-k-m}}{m!}
-$
-
-令 \(-k - m = -n \leq 0 \Rightarrow m = n - k \geq 0 \Rightarrow 0 \leq k \leq n\)，因此
+\noindent $\bullet \quad 1 < |z| < +\infty$：
 \[
-\sum_{k=0}^{+\infty} (-1)^k \cdot \frac{z^{-k-m}}{m!} = \sum_{n=0}^{\infty} (-1)^k \cdot \frac{z^{-n}}{(n-k)!}
+f(z) = \frac{1}{1+\frac{1}{z}} \cdot \mathrm{e}^{\frac{1}{z}} = \sum_{k=0}^{+\infty} (-1)^k z^{-k} \sum_{m=0}^{+\infty} \frac{z^{-m}}{m!} 
+= \sum_{k=0}^{+\infty} \sum_{m=0}^{+\infty} \frac{(-1)^k}{m!} z^{-(k+m)}
 \]
-\textcolor{blue}{注:组合指数的正负是关键, 第一种情况$k-m$可正可负,故而需要讨论; 第二种情况$-k-m$只能非正, 故而没有讨论必要.}
 
+令 \( n = k + m \geq 0 \)，则 \( m = n - k \geq 0 \Rightarrow 0 \leq k \leq n \)，因此
+\[
+f(z) = \sum_{n=0}^{+\infty} \left(\sum_{k=0}^{n} \frac{(-1)^k}{(n-k)!}\right) z^{-n}
+\]
+\textcolor{blue}{注: 组合指数的正负与原求和下限 $k\ge 0, m\ge 0$ 的交集是关键。第一种情况 $k-m+1$ 可正可非正，需分类讨论并保证 $k\ge \max(0,n-1)$；第二种情况 $-(k+m)\le 0$，无需分类讨论。}
 

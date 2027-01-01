@@ -18,7 +18,7 @@
 
 \noindent 解:
 
-\noindent 令$v(x,y)=u(x,y)-\frac{x}{l}f(t)$, 将原问题转化为如下的齐次边界条件定解问题:
+\noindent 令$v(x,t)=u(x,t)-\frac{x}{l}f(t)$, 将原问题转化为如下的齐次边界条件定解问题:
 \begin{equation}
   (\mathrm{I})\;
   \begin{aligned}
@@ -71,7 +71,7 @@
     \end{cases}
     \Rightarrow \quad \lambda_k=\bigg( \frac{k\pi}{l} \bigg)^2 , & \quad X_k(x)=\sin{\frac{k\pi x}{l}},\;k=1,2,\dots
     \\
-    T''+a^2\lambda T=0\,,\;\text{当}\lambda=\lambda_k\text{时},\;T_k(t)=c_k & \mathrm{e}^{ -d_k t},\;\text{其中}d_k = \lambda_k a^2 = \frac{k^2\pi^2a^2}{l^2}
+    T'+a^2\lambda T=0\,,\;\text{当}\lambda=\lambda_k\text{时},\;T_k(t)=c_k & \mathrm{e}^{ -d_k t},\;\text{其中}d_k = \lambda_k a^2 = \frac{k^2\pi^2a^2}{l^2}
     \\
     \therefore\; v_1(x,t)=\sum_{k=1}^{+\infty}c_k\mathrm{e}^{-d_kt}\sin{\frac{k\pi x}{l}} ,\;\text{其中}d_k = & \lambda_k a^2 = \frac{k^2\pi^2a^2}{l^2}, \;k=1,2\dots
     \notag
@@ -80,9 +80,9 @@
 考察初始条件$(3)$, 有
 \begin{equation}
   \begin{aligned}
-    & v_1(x,0)=v_1(x,t)=\color[RGB]{0,102,0}\sum_{k=1}^{+\infty}c_k\sin{\frac{k\pi x}{l}} = -\frac{x}{l}f(0)
+    & v_1(x,0)=\color[RGB]{0,102,0}\sum_{k=1}^{+\infty}c_k\sin{\frac{k\pi x}{l}} = -\frac{x}{l}f(0)
     \\
-    \because & \; ||X_k||^2=\frac{l}{2} \quad \therefore\; c_k=\frac{2}{l}\int_{0}^l -\frac{x}{l}f(0) \sin{\frac{k\pi x}{l}} = \frac{2(-1)^k}{k\pi}f(0)
+    \because & \; ||X_k||^2=\frac{l}{2} \quad \therefore\; c_k=\frac{2}{l}\int_{0}^l -\frac{x}{l}f(0) \sin{\frac{k\pi x}{l}}\,\mathrm{d}x = \frac{2(-1)^k}{k\pi}f(0)
     \\
     \therefore & \; v_1(x,t) = \sum_{k=1}^{+\infty} \frac{2(-1)^k}{k\pi}f(0) \mathrm{e}^{-d_kt} \sin{\frac{k\pi x}{l}}
     \notag
@@ -131,7 +131,7 @@
     \notag
   \end{aligned}
 \end{equation}
-设$v(x,t)=\sum_{k=1}^{+\infty}T_k(t)\sin{\frac{k\pi x}{l}}$,并且$\color{blue}-\frac{x}{l}=\sum_{K=1}^{+\infty}c_k\sin{\frac{k\pi x}{l}}$,其中$c_k=\frac{2}{l}\int_0^l(-\frac{x}{l})\sin{\frac{k\pi x}{l}}\,\mathrm{d}x=\frac{2(-1)^k}{k\pi}$
+\noindent 设$v(x,t)=\sum_{k=1}^{+\infty}T_k(t)\sin{\frac{k\pi x}{l}}$, 并且$\color{blue}-\frac{x}{l}=\sum_{k=1}^{+\infty}c_k\sin{\frac{k\pi x}{l}}$, 其中$c_k=\frac{2}{l}\int_0^l(-\frac{x}{l})\sin{\frac{k\pi x}{l}}\,\mathrm{d}x=\frac{2(-1)^k}{k\pi}$
 
 \noindent 将级数带入$(\mathrm{I})$中的方程$(1)$和初始条件$(3)$, 比较系数得:
 \begin{equation}
@@ -149,7 +149,7 @@
 对于一阶线性微分方程(1), 由微积分知识, 可知其通解为:
 \begin{equation}
   \begin{aligned}
-    T_k(t)= \mathrm{e}^{-\int b_k\,\mathrm{d}t}\bigg[ C + \int c_k f'(t)\mathrm{e}^{\int b_k\,\mathrm{d}t} \bigg],\;C\text{为任意常数}
+    T_k(t)= \mathrm{e}^{-\int b_k\,\mathrm{d}t}\bigg[ C + \int c_k f'(t)\mathrm{e}^{\int b_k\,\mathrm{d}t}\,\mathrm{d}t \bigg],\;C\text{为任意常数}
     \notag
   \end{aligned}
 \end{equation}
@@ -181,11 +181,11 @@
     \\
     & \therefore\; v(x,t)  =\sum_{k=1}^{+\infty} c_k\big[ f(t) - b_k\int_0^t f(\tau) \mathrm{e}^{-b_k(t-\tau)}\,\mathrm{d}\tau \big] \sin{\frac{k\pi x}{l}}
     \\
-    & \qquad \quad \;\;=f(t)\sum_{k=1}^{+\infty}c_k\sin{\frac{k\pi x}{l}} - \sum_{k=1}^{+\infty}c_k b_k \int_0^t f(\tau) \mathrm{e}^{-b_k(t-\tau)}\,\mathrm{d}\tau
+    & \qquad \quad \;\;=f(t)\sum_{k=1}^{+\infty}c_k\sin{\frac{k\pi x}{l}} - \sum_{k=1}^{+\infty}c_k b_k \bigg[\int_0^t f(\tau) \mathrm{e}^{-b_k(t-\tau)}\,\mathrm{d}\tau\bigg]\sin{\frac{k\pi x}{l}}
     \notag
   \end{aligned}
 \end{equation}
-将$b_k=a^2\big(\frac{k\pi}{l}\big)^2,\;c_k=\frac{2(-1)^k}{k\pi},\;\color{blue}\sum_{K=1}^{+\infty}c_k\sin{\frac{k\pi x}{l}}=-\frac{x}{l}$带入, 得:
+将$b_k=a^2\big(\frac{k\pi}{l}\big)^2,\;c_k=\frac{2(-1)^k}{k\pi},\;\color{blue}\sum_{k=1}^{+\infty}c_k\sin{\frac{k\pi x}{l}}=-\frac{x}{l}$代入, 得:
 \begin{equation}
   \begin{aligned}
     & v(x,t) = -\frac{x}{l}f(t) - \sum_{k=1}^{+\infty}(-1)^k\frac{2k\pi a^2}{l^2}\int_0^tf(\tau)\mathrm{e}^{-\big(\frac{k\pi a}{l} \big)^2(t-\tau)}\,\mathrm{d}\tau \sin{\frac{k\pi x}{l}}
@@ -203,9 +203,8 @@
     +\color{blue} \frac{x}{l}f(t) \qquad \qquad \qquad
     \\
     \color{blue}\sum_{k=1}^{+\infty} \frac{2(-1)^k}{k\pi} f(t) \sin{\frac{k\pi x}{l}} \color{black} =
-    \frac{f(t)}{f(0)} \sum_{k=1}^{+\infty} \bigg[\frac{2(-1)^k}{k\pi} f(0)\bigg] \sin{\frac{k\pi x}{l}} = 
-    \frac{f(t)}{f(0)} \color[RGB]{0,102,0} \sum_{k=1}^{+\infty}c_k \sin{\frac{k\pi x}{l}} \color{black} = 
-    \frac{f(t)}{f(0)}\cdot(\color[RGB]{0,102,0} -\frac{x}{l}f(0) \color{black}) = 
+    f(t) \sum_{k=1}^{+\infty} \frac{2(-1)^k}{k\pi} \sin{\frac{k\pi x}{l}} = 
+    f(t)\cdot\left(-\frac{x}{l}\right) = 
     \color{blue}-\frac{x}{l}f(t)
     \\
     \Rightarrow\; u(x,t) = \sum_{k=1}^{+\infty} (-1)^{k+1}\frac{2k\pi a^2}{l^2} \bigg[ \int_0^t f(\tau) \mathrm{e}^{-d_k(t-\tau)} \mathrm{d}\tau \bigg] \sin{\frac{k\pi x}{l}}
@@ -216,4 +215,4 @@
 
 \textcolor{blue}{可以发现,经过上述的变形化简, 得到的解与法二得到的解是完全一致的}
 
-\noindent\textcolor{blue}{注2:法二中求解$T_k(t)$时采用了高等数学的方法, 但也可以采用齐次化的办法, 过程将会简单许多.这在正式课程中也有介绍, 本解析就不做赘述了. 读者可自行模仿PED齐次化的做法来求解题目中涉及的(非齐次)一阶线性微分方程.}
+\noindent\textcolor{blue}{注2:法二中求解$T_k(t)$时采用了高等数学的方法, 但也可以采用齐次化的办法, 过程将会简单许多.这在正式课程中也有介绍, 本解析就不做赘述了. 读者可自行模仿PDE齐次化的做法来求解题目中涉及的(非齐次)一阶线性微分方程.}

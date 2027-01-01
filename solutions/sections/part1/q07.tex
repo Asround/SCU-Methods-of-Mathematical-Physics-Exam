@@ -66,14 +66,14 @@
     \notag
   \end{aligned}
 \end{equation}
-(a)证明:
+(a)证明 ($t_0>0$):
 
-\noindent 令$\tau=t-t_0$,则
+\noindent 令$\tau=t-t_0$, 则
 \begin{equation}
   \begin{aligned}
-    \int_{0}^{+\infty}f(t-t_0)H(t-t_0)\mathrm{e}^{-st}\,\mathrm{d}t = 
-    \int_{0}^{+\infty}f(\tau)H(\tau)\mathrm{e}^{-s (\tau+t_0)}\,\mathrm{d}\tau = 
-    \mathrm{e}^{-st_0}\bigg[\int_{0}^{+\infty}f(\tau)\mathrm{e}^{-s \tau}\,\mathrm{d}\tau\bigg] = 
+    \int_{0}^{+\infty}f(t-t_0)H(t-t_0)\mathrm{e}^{-st}\,\mathrm{d}t & = 
+    \int_{-t_0}^{+\infty}f(\tau)H(\tau)\mathrm{e}^{-s (\tau+t_0)}\,\mathrm{d}\tau \\
+    & = \mathrm{e}^{-st_0}\int_{0}^{+\infty}f(\tau)\mathrm{e}^{-s \tau}\,\mathrm{d}\tau = 
     \mathrm{e}^{-st_0}F(s)
     \notag
   \end{aligned}
@@ -87,7 +87,7 @@
     \\
     & = \big[ \lim_{t\to +\infty}f(t)\mathrm{e}^{-st} - f(0) \big] + s\int_0^{+\infty} f(t)\mathrm{e}^{-st}\,\mathrm{d}t
     \\
-    & = sF(s) - 0 \quad(\mathrm{Re}(s)=\beta>c)
+    & = sF(s) - f(0) \quad(\mathrm{Re}(s)=\beta>c)
     \notag
   \end{aligned}
 \end{equation}

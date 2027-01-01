@@ -9,7 +9,7 @@
         \begin{cases}
 			u_{tt}-a^2u_{xx}=f(x,t),\,(-\infty<x<+\infty,\,t>0)
 			\\
-			u(x,0)=\varphi(x),\;u_t(x,0)=\psi(t)
+			u(x,0)=\varphi(x),\;u_t(x,0)=\psi(x)
 		\end{cases}
 		\notag
     \end{aligned} 
@@ -23,7 +23,7 @@
     \begin{cases}
       u_{tt}-a^2u_{xx}=0 \qquad & (1)
       \\
-      u(x,0)=\varphi(x),\;u_t(x,0)=\psi(t) & (2)
+      u(x,0)=\varphi(x),\;u_t(x,0)=\psi(x) & (2)
     \end{cases}
     \qquad \qquad 
     (\mathrm{II})\;
@@ -48,7 +48,7 @@ $\mathcal{F}[u(x,t)] = \hat{u}(\omega, t)$，则
 \]
 由此得到：
 \[
-\hat{u_1}(\omega, t) = \hat{\varphi}(\omega) \cos(\omega a t) 
+\hat{u}_1(\omega, t) = \hat{\varphi}(\omega) \cos(\omega a t) 
 + \frac{\hat{\psi}(\omega)}{\omega a} \sin(\omega a t)
 \]
 
@@ -104,11 +104,11 @@ u_1(x,t) = \frac{\varphi(x+at) + \varphi(x-at)}{2} +
     \begin{aligned}
 		(2):\;
 		\begin{cases}
-			u_t=a^2u_{xx},\,(x>0,\,t>0)
+			u_t=a^2u_{xx},\,(x>0,\,t>0) & (1)
 			\\
-			u_x(0,t)=C,\;(\text{C为常数})
+			u_x(0,t)=C,\;(\text{C为常数}) & (2)
 			\\
-			u(x,0)=0
+			u(x,0)=0 & (3)
 		\end{cases}
 		\notag
     \end{aligned} 

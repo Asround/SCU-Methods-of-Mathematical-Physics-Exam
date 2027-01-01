@@ -3,27 +3,27 @@
 \noindent \textcolor[RGB]{153,76,0}{4.计算下列积分(解题过程中使用的引理无需证明,但需要指出其名称):}
 \vspace*{4pt}
 
-\textcolor[RGB]{153,76,0}{(1)$\displaystyle \oint_{|z|=3}\dfrac{\overline{z} \mathrm{e}^z \sin{z}}{z^2-z}\,\mathrm{d}z$}
+\textcolor[RGB]{153,76,0}{(1)$\displaystyle \oint_{|z|=3}\dfrac{\overline{z} \cdot \mathrm{e}^z \sin{z}}{z-1}\,\mathrm{d}z$}
 \vspace*{8pt}
 
 \noindent 解:
 \begin{equation}
   \begin{aligned}
-    \oint_{|z|=3}\dfrac{(\overline{z})^2 \mathrm{e}^z \sin{z}}{z-1}\,\mathrm{d}z = 
+    \oint_{|z|=3}\dfrac{\overline{z} \cdot \mathrm{e}^z \sin{z}}{z-1}\,\mathrm{d}z = 
     \oint_{|z|=3}\dfrac{(z\cdot\overline{z}) \mathrm{e}^z \sin{z}}{z(z-1)}\,\mathrm{d}z =
     \oint_{|z|=3}\dfrac{|z|^2 \mathrm{e}^z \sin{z}}{z(z-1)}\,\mathrm{d}z =
     \oint_{|z|=3}9\dfrac{ \mathrm{e}^z \sin{z}}{z(z-1)}\,\mathrm{d}z
     \notag
   \end{aligned}
 \end{equation}
-对函数$f(z)=9\dfrac{ \mathrm{e}^z \sin{z}}{z(z-1)}$, 有一阶奇点$z=1$和可去奇点$z=0$.
+对函数$f(z)=9\dfrac{ \mathrm{e}^z \sin{z}}{z(z-1)}$, 在围线 $|z|=3$ 内有一阶极点$z=1$和可去奇点$z=0$.
 \begin{equation}
   \begin{aligned}
     \because & \; \mathrm{Res}[f(z),1] = 9\cdot \dfrac{ \mathrm{e}^z \sin{z}}{z\cdot 1}\bigg|_{z=1} = 9\mathrm{e}\sin 1
     \\
-    \therefore & \; \oint_{|z|=3}\dfrac{(\overline{z})^2 \mathrm{e}^z \sin{z}}{z-1}\mathrm{d}z =
+    \therefore & \; \oint_{|z|=3}\dfrac{\overline{z} \cdot \mathrm{e}^z \sin{z}}{z-1}\,\mathrm{d}z =
     \oint_{|z|=3}f(z)\,\mathrm{d}z = 
-    2\pi i \mathrm{Res}[f(z),1] = 18\mathrm{e}\sin 1 \cdot i
+    2\pi i\,\mathrm{Res}[f(z),1] = 18\pi\mathrm{e}\sin 1 \cdot i
     \notag
   \end{aligned}
 \end{equation}
@@ -34,7 +34,7 @@
 
 \noindent 解:
 
-\noindent 被积函数的奇点为$z_k = (2k+1)\pi i,\;(k\in\mathbb{Z})$, 显然均在围线外, 故积分值为0
+\noindent 被积函数的奇点为$z_k = (2k+1)\pi i,\;(k\in\mathbb{Z})$, 显然均在围线外, 由柯西积分定理, 积分值为0.
 \newpage
 
 \textcolor[RGB]{153,76,0}{(3)$\displaystyle \int_{C} (x+iy^3)\mathrm{d}z$,\;$C$为沿$x=y^2$从$1+i$到$1-i$的曲线段.}
@@ -91,10 +91,10 @@
   \includegraphics[width = 6cm]{4(4)围道.png}
 \end{figure}
 
-\noindent 取极限:$\rho\to+\infty,\,r\to 0^+$,则对于闭合围线$C$的积分可以表示为:
+\noindent 取极限:$\rho\to+\infty,\,r\to 0^+$, 则对于闭合围线$C$的积分 (其中 $\gamma_r^-$ 为顺时针小半圆弧, 其反向 $\gamma_r^+$ 为逆时针) 可以表示为:
 \begin{equation}
-  \oint_C F(z)\,\mathrm{d}z = \int_{-\infty}^{+\infty}F(x)\,\mathrm{d}x + 
-  \lim_{\rho\to+\infty}\int_{\Gamma_\rho}F(z)\,\mathrm{d}z -
+  \oint_C F(z)\,\mathrm{d}z = \mathrm{P.V.}\int_{-\infty}^{+\infty}F(x)\,\mathrm{d}x + 
+  \lim_{\rho\to+\infty}\int_{\Gamma_\rho}F(z)\,\mathrm{d}z +
   \lim_{r\to 0^+} \int_{\gamma_r^-} F(z)\,\mathrm{d}z =
   2\pi i \sum\mathrm{Res}[F(z),z_k]
   \notag
@@ -102,21 +102,21 @@
 \newpage
 
 \noindent 记$I_1 = \lim_{\rho\to+\infty}\int_{\Gamma_\rho}F(z)\,\mathrm{d}z 
-,\; I_2 = \lim_{r\to 0^+} \int_{\gamma_r} F(z)\,\mathrm{d}z $
+,\; I_2 = \lim_{r\to 0^+} \int_{\gamma_r^+} F(z)\,\mathrm{d}z = -\lim_{r\to 0^+}\int_{\gamma_r^-} F(z)\,\mathrm{d}z $
 
 \noindent 对$I_1\;$:
 \begin{equation}
   \begin{aligned}
      I_1 & = \lim_{\rho\to+\infty}\int_{\Gamma_\rho} \frac{1}{z^2} \,\mathrm{d}z 
-        + \lim_{\rho\to+\infty}\int_{\Gamma_\rho} \frac{\mathrm{e}^{2iz}}{z^2} \,\mathrm{d}z
+        - \lim_{\rho\to+\infty}\int_{\Gamma_\rho} \frac{\mathrm{e}^{2iz}}{z^2} \,\mathrm{d}z
         \\
-    &\because\; \lim_{z\to\infty}(z\cdot \frac{1}{z^2})=0, 
+    &\because\; \lim_{z\to\infty}\left(z\cdot \frac{1}{z^2}\right)=0, 
     \text{由大圆弧引理,有}\lim_{\rho\to+\infty}\int_{\Gamma_\rho} \frac{1}{z^2} \,\mathrm{d}z =0
     \\
-    &\because\; \lim_{z\to\infty}(\frac{1}{z})=0, \omega=2>0,
+    &\because\; \lim_{z\to\infty}\frac{1}{z^2}=0, \omega=2>0,
     \text{由约当引理,有}\lim_{\rho\to+\infty}\int_{\Gamma_\rho} \frac{\mathrm{e}^{2iz}}{z^2} \,\mathrm{d}z=0
     \\
-    & \therefore I_1=0+0=0
+    & \therefore I_1=0-0=0
     \notag
   \end{aligned}
 \end{equation}
@@ -129,10 +129,10 @@
     \notag
   \end{aligned}
 \end{equation}
-并且, 易知$F(z)$在围线内不存在奇点, 故留数和为0
+并且, 易知$F(z)$在围线内不存在奇点, 故留数和为0.
 \begin{equation}
   \begin{aligned}
-    & \therefore\; I_0 = \int_{-\infty}^{+\infty}F(x)\,\mathrm{d}x =
+    & \therefore\; I_0 = \mathrm{P.V.}\int_{-\infty}^{+\infty}F(x)\,\mathrm{d}x =
     0 - I_1 + I_2 = 2\pi
     \\
     & \therefore\; I = \frac{1}{4}\mathrm{Re}[I_0] =\frac{\pi}{2}

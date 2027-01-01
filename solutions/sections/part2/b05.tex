@@ -4,7 +4,7 @@
 
 \noindent 解：
 
-考区域$ \upOmega $上Poisson方程Dirichlet问题
+考虑区域$ \upOmega $上Poisson方程Dirichlet问题
 \[
 \begin{cases} 
 \upDelta u = -f(M), & M \in \upOmega \subset \mathbb{R}^3 \\ 
@@ -42,6 +42,6 @@ u(M_0) = -\iint_{\partial \upOmega} \frac{\partial G(M; M_0)}{\partial \overrigh
 
 \textcolor{blue}{注:由格林函数的对称性转换后得到的如下式子更符合物理解释的习惯以及使用习惯, 但不是题目要求的积分表达式(解答最后若以该式作为最终答案, 需考虑适当扣分)}
 \[\color{blue}
-u(M) = -\iint_{\partial0 \upOmega} \frac{\partial_0 G(M; M_0)}{\partial_0 \overrightarrow{n}} \varphi(M_0) \, \mathrm{d}S_0 + \iiint_{\upOmega} G(M; M_0) f(M_0) \, \mathrm{d}M_0
+u(M) = -\iint_{\partial \upOmega} \frac{\partial_0 G(M; M_0)}{\partial_0 \overrightarrow{n}} \varphi(M_0) \, \mathrm{d}S_0 + \iiint_{\upOmega} G(M; M_0) f(M_0) \, \mathrm{d}M_0
 \]
 

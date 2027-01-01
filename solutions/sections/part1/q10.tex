@@ -6,7 +6,7 @@
   \color[RGB]{153,76,0}
     \begin{aligned}
         \begin{cases}
-			u_{xx}+u_{yy}=f(x,y),\,(-\infty<x<+\infty,\,t>0)
+			u_{xx}+u_{yy}=f(x,y),\,(x>y)
 			\\
 			u(x,y)=0,\,x=y
 		\end{cases}
@@ -29,6 +29,11 @@ $
 |MM_0| = |MM_1|
 $
 
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width = 5.2cm]{10题答图.png}
+\end{figure}
+
 因此，格林函数为
 
 \[
@@ -41,21 +46,23 @@ G(M; M_0) = \frac{1}{2\pi} \ln \frac{1}{|MM_0|} - \frac{1}{2\pi} \ln \frac{1}{|M
 G(x, y; \xi, \eta) = \frac{1}{2\pi} \ln \frac{\sqrt{(x - \eta)^2 + (y - \xi)^2}}{\sqrt{(x - \xi)^2 + (y - \eta)^2}} = \frac{1}{4\pi} \ln \frac{(x - \eta)^2 + (y - \xi )^2}{(x - \xi)^2 + (y - \eta)^2}
 \]
 
-由Poisson方程Dirichlet问题解的积分表达式：
+对于方程 $\upDelta u = f(x,y)$（注意右端为 $+f$，而 $\upDelta G = -\delta$），由 Green 第二公式可得 Poisson 方程 Dirichlet 问题解的积分表达式：
 
 \begin{equation}
   \begin{aligned}
-    u(M) & = -\int_{\partial D} \frac{\partial_0 G(M; M_0)}{\partial_0 \overrightarrow{n}} \varphi(M_0) \, \mathrm{d}s_0 + \iint_D G(M; M_0) f(M_0) \, \mathrm{d}M_0
+    u(M) & = -\int_{\partial D} \frac{\partial_0 G(M; M_0)}{\partial_0 \overrightarrow{n}} \varphi(M_0) \, \mathrm{d}s_0 - \iint_D G(M; M_0) f(M_0) \, \mathrm{d}M_0
     \\
-    & =  -\int_{\partial D} \frac{\partial_0 G(M; M_0)}{\partial_0 \overrightarrow{n}} \cdot 0 \, \mathrm{d}s_0 + \iint_D G(M; M_0) f(M_0) \, \mathrm{d}M_0
+    & = -\int_{\partial D} \frac{\partial_0 G(M; M_0)}{\partial_0 \overrightarrow{n}} \cdot 0 \, \mathrm{d}s_0 - \iint_D G(M; M_0) f(M_0) \, \mathrm{d}M_0
     \notag
   \end{aligned}
 \end{equation}
 
 
-最终得到：
+在半平面 $D=\{(\xi,\eta)\mid \xi>\eta\}$ 上写出累次积分，最终得到：
 
 \[
-u(x, y) = \frac{1}{4\pi} \int_{-\infty}^{x} \mathrm{d}\eta \int_{-\infty}^{+\infty} \ln \frac{(x - \eta)^2 + (y - \xi )^2}{(x - \xi)^2 + (y - \eta)^2} f(\xi, \eta) \, \mathrm{d}\xi
+u(x, y) = -\frac{1}{4\pi} \int_{-\infty}^{+\infty} \mathrm{d}\xi \int_{-\infty}^{\xi} \ln \frac{(x - \eta)^2 + (y - \xi )^2}{(x - \xi)^2 + (y - \eta)^2} f(\xi, \eta) \, \mathrm{d}\eta
 \]
+
+\noindent \textcolor{blue}{注: 若题目中的 Poisson 方程写作 $\upDelta u = -f(x,y)$（与附加题 5 一致），则上述解中的体积分项取正号 $+ \iint_D G f\,\mathrm{d}M_0$.}
 

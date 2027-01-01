@@ -25,35 +25,32 @@
 \newpage
 \noindent(2)
 
-\noindent 首先求解$u(x,y)$, 采用曲线积分法:
+\noindent 首先求解$u(x,y)$, 由 $v(x,y)=x^4-6x^2y^2+y^4$ 得 $v_x=4x^3-12xy^2,\; v_y=-12x^2y+4y^3$. 采用曲线积分法:
 \begin{equation}
   \begin{aligned}
     u(x,y)  =\int_{(0,0)}^{(x,y)} v_y\,\mathrm{d}x + (-v_x)\,\mathrm{d}y + c
     \notag
   \end{aligned}
 \end{equation}
-\noindent $\because \; \frac{\partial}{\partial x}(-v_x) - \frac{\partial}{\partial y}v_y = -\upDelta v =0
-\; \text{即满足曲线积分与路径无关的条件, 不妨取如下积分路径积分:}$
+\noindent $\because \; \frac{\partial}{\partial x}(-v_x) - \frac{\partial}{\partial y}v_y = -\upDelta v =0$, 即满足曲线积分与路径无关的条件, 取折线路径 $(0,0)\to(x,0)\to(x,y)$ 积分:
 \begin{equation}
   \begin{aligned}
-    \therefore\; u(x,y) & = \int_0^x(-12x^2+12y^2)\,\mathrm{d}x + \int_0^y -(12x^2-12y^2)\,\mathrm{d}y + c
+    \therefore\; u(x,y) & = \int_0^x 0\,\mathrm{d}\xi + \int_0^y (-4x^3+12x\eta^2)\,\mathrm{d}\eta + c
     \\
-    u(x,y) & = -4x^3 +12xy^2 - ( 12x^2y - 4y^3 ) + c
-    \\
-           & =-4x^3-12x^2y+12xy^2+4y^3+c
+           & =-4x^3y+4xy^3+c
     \notag
   \end{aligned}
 \end{equation}
-$\therefore\;f(z)=(-4x^3-12x^2y+12xy^2+4y^3+c)+i(x^4-6x^2y^2+y^4)$
+$\therefore\;f(z)=(-4x^3y+4xy^3+c)+i(x^4-6x^2y^2+y^4)$
 
-\noindent 将$x=\frac{1}{2}(z+\overline{z}),\,y=\frac{1}{2i}(z-\overline{z})$带入$f(z)$的表达式, 化简后得:
+\noindent 将$x=\frac{1}{2}(z+\overline{z}),\,y=\frac{1}{2i}(z-\overline{z})$代入$f(z)$的表达式 (或由解析函数唯一性定理, 令 $x=z,\,y=0$), 化简得:
 \begin{equation}
   \begin{aligned}
-    f(z) & =-4z^3+c+iz^4\\
-    \therefore \;\frac{\mathrm{d}}{\mathrm{d}z}f(z) & = -12z^2 + 4iz^3
+    f(z) & =iz^4+c\\
+    \therefore \;\frac{\mathrm{d}}{\mathrm{d}z}f(z) & = 4iz^3
     \notag
   \end{aligned}
 \end{equation}
 
-\noindent \textcolor{blue}{注: 可由解析函数唯一性定理, 将$f(z)$中$x$换为$z$, $y$换为$0$以化简计算.}
+\noindent \textcolor{blue}{注: 也可不求 $u(x,y)$, 直接利用 Cauchy--Riemann 方程得 $f'(z)=u_x+iv_x=v_y+iv_x=(-12x^2y+4y^3)+i(4x^3-12xy^2)=4i(x+iy)^3=4iz^3$.}
 

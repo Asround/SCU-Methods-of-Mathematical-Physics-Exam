@@ -22,7 +22,7 @@ $$ \begin{cases}
 \end{cases} $$
 
 对于齐次一阶线性微分方程(1), 其通解为
-$$ \hat{u}(\omega,t) = c \mathrm{e}^{-\int (\omega^2 - t) \, dt} = c \mathrm{e}^{\frac{1}{2}t^2 - \omega^2 t} $$
+$$ \hat{u}(\omega,t) = c \mathrm{e}^{-\int (\omega^2 - t) \, \mathrm{d}t} = c \mathrm{e}^{\frac{1}{2}t^2 - \omega^2 t} $$
 
 由 (2) 得 $\hat{u}(\omega,0) = c = \hat{\varphi}(\omega)$，因此
 \[
@@ -38,7 +38,7 @@ $$ \hat{u}(\omega,t) = c \mathrm{e}^{-\int (\omega^2 - t) \, dt} = c \mathrm{e}^
     u(x,t) = \mathcal{F}^{-1}[\hat{u}(\omega,t)] & = \mathrm{e}^{\frac{t^2}{2}} \mathcal{F}^{-1} [\hat{\varphi}(\omega) \mathrm{e}^{-\omega^2 t}]
     = \mathrm{e}^{\frac{t^2}{2}} \varphi(x) * K(x,t) 
     \\
-    & = \frac{1}{2} \sqrt{\frac{1}{\pi t}} \mathrm{e}^{\frac{t^2}{2}} \int_{-\infty}^{+\infty} \varphi(\xi) \mathrm{e}^{-\frac{(x-\xi)^2}{4t}} \, d\xi 
+    & = \frac{1}{2} \sqrt{\frac{1}{\pi t}} \mathrm{e}^{\frac{t^2}{2}} \int_{-\infty}^{+\infty} \varphi(\xi) \mathrm{e}^{-\frac{(x-\xi)^2}{4t}} \, \mathrm{d}\xi 
     \notag
   \end{aligned}
 \end{equation}

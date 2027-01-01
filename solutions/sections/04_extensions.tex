@@ -23,12 +23,12 @@
 
 \( n \) 为奇数时：  
 \[
-\sin nx = n \sum_{p=0}^{n-1} (-1)^{-\frac{n-1}{2}} \frac{(2n - 2p - 2)!!}{(2p)!! (n - 2p)!} \sin^{n-2p} x
+\sin nx = n \sum_{p=0}^{\frac{n-1}{2}} (-1)^{\frac{n-1}{2}-p} \frac{(2n - 2p - 2)!!}{(2p)!! (n - 2p)!} \sin^{n-2p} x
 \]
 
 \( n \) 为偶数时：  
 \[
-\sin nx = \cos x \sum_{p=0}^{n-1} (-1)^{-\frac{n}{2}} \frac{(2n - 2p - 2)!!}{(2p)!! (n - 2p - 1)!} \sin^{n-2p-1} x
+\sin nx = \cos x \sum_{p=0}^{\frac{n}{2}-1} (-1)^{\frac{n}{2}-1-p} \frac{(2n - 2p - 2)!!}{(2p)!! (n - 2p - 1)!} \sin^{n-2p-1} x
 \]
 
 
@@ -60,7 +60,7 @@
 \[\color{blue}
   (1+i)^n + (1-i)^n = 2\mathrm{Re}\left[(1+i)^n\right]
   ,\quad
-  (1+i)^n - (1-i)^n = 2\mathrm{Im}\left[(1+i)^n\right]
+  (1+i)^n - (1-i)^n = 2i\,\mathrm{Im}\left[(1+i)^n\right]
 \]
 
 说明: 不难发现, 只要满足条件 $ (1-i)^n =\overline{(1+i)^n}$ .上面两式则自动成立.
@@ -72,12 +72,12 @@
 下面便进行简单说明:
 \begin{equation}
   \begin{aligned}
-    f(z)+ig(z) & =\mathrm{e}^z(\cos z+i\sin z)=\mathrm{e}^{z+iz}\\
-    & = \sum_{n=0}^{+\infty} \frac{(z+iz)^n}{n!} = \sum_{n=0}^{+\infty} \frac{(1+i)^n}{n!}z^n
+    f(x)+ig(x) & =\mathrm{e}^x(\cos x+i\sin x)=\mathrm{e}^{x+ix}\\
+    & = \sum_{n=0}^{+\infty} \frac{(x+ix)^n}{n!} = \sum_{n=0}^{+\infty} \frac{(1+i)^n}{n!}x^n \quad (x\in\mathbb{R})
     \notag
   \end{aligned}
 \end{equation}
-那么分别取上面幂级数的实部和虚部, 即可得到$f(z)$和$g(z)$了. (后续步骤见解析, 略)
+先在实轴 $z=x\in\mathbb{R}$ 上分别取上面幂级数的实部和虚部, 得到 $f(x)$ 和 $g(x)$ 的幂级数展开; 再由解析函数的唯一性定理将 $x$ 延拓为复变量 $z$, 即可得到 $f(z)$ 和 $g(z)$ 在全复平面上的泰勒展式. (后续步骤见解析, 略)
 
 \noindent 4.附加题8.中$I_1,I_2$的关系说明(凑欧拉公式)
 

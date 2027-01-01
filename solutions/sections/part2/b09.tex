@@ -1,6 +1,6 @@
 %--------------------------------------------- 9 ----------------------------------------------------
 \newpage
-\noindent \textcolor[RGB]{153,76,0}{ 9. 证明: 其中$a,b,n\in\mathbb{R}$且$a>b>0,\,n>0$}
+\noindent \textcolor[RGB]{153,76,0}{ 9. 证明: 其中$a,b\in\mathbb{R}$且$a>b>0,\,n\in\mathbb{Z}^+$}
 \[ \color[RGB]{153,76,0}
 \int _ {0}^ {\pi }  \frac {\cos (nx)}{a-b\cos (x)}  \mathrm{d}x= \frac {\pi }{\sqrt {a^ {2}-b^ {2}}}  \bigg(  \frac {a-\sqrt {a^ {2}-b^ {2}}}{b}  \bigg)^{n}
 \]
@@ -19,19 +19,22 @@
 \begin{equation}
   \begin{aligned}
     I_1 = \oint_{|z|=1}\frac{z^n}{a-\frac{b}{2}(z+z^{-1})}\frac{\mathrm{d}z}{iz}
-        = \frac{i}{2}\oint_{|z|=1}\frac{z^n}{bz^2-2az+b}\mathrm{d}z
+        = \frac{-2}{i}\oint_{|z|=1}\frac{z^n}{bz^2-2az+b}\,\mathrm{d}z
+        = 2i\oint_{|z|=1}\frac{z^n}{bz^2-2az+b}\,\mathrm{d}z
     \notag
   \end{aligned}
 \end{equation}
-对分母二次多项式, 由于$a>b$, 有$\upDelta=4(a^2-b^2)>0$, 则有两相异实根:
+对分母二次多项式, 由于$a>b>0$, 有$\upDelta=4(a^2-b^2)>0$, 则有两相异实根:
 \[
-z_1=\frac{a+\sqrt{a^2-b^2}}{b}\in(1,+\infty),\quad z_1=\frac{a-\sqrt{a^2-b^2}}{b}\in(0,1)
+z_1=\frac{a+\sqrt{a^2-b^2}}{b}\in(1,+\infty),\quad z_2=\frac{a-\sqrt{a^2-b^2}}{b}\in(0,1)
 \]
-由留数定理, 不难求解出$I_1$:
+由留数定理（单位圆内仅有简单极点 $z_2$）, 不难求解出$I_1$:
 \begin{equation}
   \begin{aligned}
-    & I_1 = \frac{i}{2} \cdot 2\pi i \mathrm{Res}\bigg[ \frac{z^n}{bz^2-2az+b} ,z_2 \bigg] 
-        =\frac{2\pi}{\sqrt{a^2-b^2}}\frac{\big(a-\sqrt{a^2-b^2}\big)^n}{b^n}
+    & I_1 = 2i \cdot 2\pi i\,\mathrm{Res}\bigg[ \frac{z^n}{bz^2-2az+b} ,z_2 \bigg] 
+        = -4\pi \cdot \frac{z_2^n}{b(z_2-z_1)}
+        = -4\pi \cdot \frac{z_2^n}{-2\sqrt{a^2-b^2}}
+        = \frac{2\pi}{\sqrt{a^2-b^2}}\frac{\big(a-\sqrt{a^2-b^2}\big)^n}{b^n}
         \\
     & I=\frac{1}{2}\mathrm{Re}[I_1] = \frac{\pi}{\sqrt{a^2-b^2}}\frac{\big(a-\sqrt{a^2-b^2}\big)^n}{b^n}.\;\text{即得证.}
     \notag

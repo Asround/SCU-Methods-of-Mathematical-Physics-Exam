@@ -4,13 +4,13 @@
 \noindent 证明: 
 \begin{equation}
   \begin{aligned}
-    \text{设} & |z|=r, \,\mathrm{arg}z=\theta,\qquad \text{则} |z^n|=r^n,\, \mathrm{Arg}z^n=n\theta +2k\pi ,\; k\in \mathbb{Z} \qquad \qquad
+    \text{对任意 } z\neq 0,\;\text{设} & |z|=r>0, \,\mathrm{arg}z=\theta,\quad \text{则 } |z^n|=r^n,\, \mathrm{Arg}(z^n)=n\theta +2k\pi \;(k\in \mathbb{Z}).
     \\
-    \therefore\; & \mathrm{Ln}(z^n) = \mathrm{ln}(r^n) + \mathrm{i}(n\theta+2k\pi) = n\ln r+\mathrm{i}(n\theta+2k\pi),\;k\in \mathbb{Z}
+    \therefore\; & \mathrm{Ln}(z^n) = \ln(r^n) + i(n\theta+2k\pi) = n\ln r+i(n\theta+2k\pi),\quad k\in \mathbb{Z}
     \\
-    & n\mathrm{Ln}z = n \big[ \ln r+ i(\theta + 2k\pi ) \big] = n\ln r + \mathrm{i}(n\theta + 2nk\pi),\;k\in \mathbb{Z}
+    & n\mathrm{Ln}z = n \big[ \ln r+ i(\theta + 2m\pi ) \big] = n\ln r + i(n\theta + 2nm\pi),\quad m\in \mathbb{Z}
     \\
-    &\qquad \qquad \qquad \quad\therefore \; \mathrm{Ln}(z^n)\supset n\mathrm{Ln}z
+    & \text{对任意 } m\in\mathbb{Z},\; \text{均有 } nm\in\mathbb{Z}, \quad \therefore \; \mathrm{Ln}(z^n)\supset n\mathrm{Ln}z \text{（当 } n=\pm 1 \text{ 时取等号）}.
     \notag
   \end{aligned}
 \end{equation}

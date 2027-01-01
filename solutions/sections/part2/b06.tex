@@ -32,18 +32,18 @@ G_\eta
 \[
 \frac{\partial_0 G}{\partial_0 \overrightarrow{n}} \Big|_{\xi = \eta} 
 = \frac{1}{\sqrt{2}} \left( -G_\xi + G_\eta \right) \Big|_{\xi = \eta} 
-= \frac{\sqrt{2}}{2\pi}\cdot \frac{y-x}{(x-\xi)^2+(y-\xi^2)}
+= \frac{\sqrt{2}}{2\pi}\cdot \frac{y-x}{(x-\xi)^2+(y-\xi)^2}
 \]
-并由于$\mathrm{d}S_0=\sqrt{1+(\frac{\mathrm{d}(\xi-\eta)}{\mathrm{d}\xi})^2}\cdot\mathrm{d}\xi=\sqrt{2}\mathrm{d}\xi$, 则边界线积分为：
+并由于在边界 $\eta=\xi$ 上 $\mathrm{d}s_0=\sqrt{1+\left(\frac{\mathrm{d}\eta}{\mathrm{d}\xi}\right)^2}\,\mathrm{d}\xi=\sqrt{2}\,\mathrm{d}\xi$, 则边界线积分为：
 \[
--\iint_{\partial \upOmega} \frac{\partial_0 G}{\partial_0 \overrightarrow{n}} \varphi(M_0) \, \mathrm{d}S_0 
-= \int_{-\infty}^{+\infty} \frac{\sqrt{2}}{2\pi}\cdot \frac{x-y}{(x-\xi)^2+(y-\xi^2)}\cdot\varphi(\xi)\sqrt{2}\mathrm{d}\xi
-= \frac{x-y}{\pi}\int_{-\infty}^{+\infty} \frac{\varphi(\xi)\mathrm{d}\xi}{(x-\xi)^2+(y-\xi^2)}
+-\int_{\partial D} \frac{\partial_0 G}{\partial_0 \overrightarrow{n}} \varphi(M_0) \, \mathrm{d}s_0 
+= \int_{-\infty}^{+\infty} \frac{\sqrt{2}}{2\pi}\cdot \frac{x-y}{(x-\xi)^2+(y-\xi)^2}\cdot\varphi(\xi)\sqrt{2}\,\mathrm{d}\xi
+= \frac{x-y}{\pi}\int_{-\infty}^{+\infty} \frac{\varphi(\xi)\,\mathrm{d}\xi}{(x-\xi)^2+(y-\xi)^2}
 \]
-最终解为：
+结合第 10 题的体积分项（注意方程为 $\upDelta u = f(x,y)$），最终解为：
 \[
-u(x, y) = \frac{x-y}{\pi}\int_{-\infty}^{+\infty} \frac{\varphi(\xi)\mathrm{d}\xi}{(x-\xi)^2+(y-\xi^2)} 
-+ \frac{1}{4\pi} \int_{-\infty}^{x} \mathrm{d}\eta \int_{-\infty}^{+\infty} \ln \frac{(x - \eta)^2 + (y - \xi )^2}{(x - \xi)^2 + (y - \eta)^2} f(\xi, \eta) \, \mathrm{d}\xi
+u(x, y) = \frac{x-y}{\pi}\int_{-\infty}^{+\infty} \frac{\varphi(\xi)\,\mathrm{d}\xi}{(x-\xi)^2+(y-\xi)^2} 
+- \frac{1}{4\pi} \int_{-\infty}^{+\infty} \mathrm{d}\xi \int_{-\infty}^{\xi} \ln \frac{(x - \eta)^2 + (y - \xi )^2}{(x - \xi)^2 + (y - \eta)^2} f(\xi, \eta) \, \mathrm{d}\eta
 \]
 \textcolor{blue}{注: 理论上可以使用坐标变换将本问题的半平面转化为$\{(x,y)|y>0\}$的上半平面(当然也可为下半平面).
 这样就是课程中作业的一道题目了. 这种方法的最大优势就是求解方向导数时十分简单, 只需要对变换后得到的$G(M';M_0')$对$-\eta'$求导(下半平面则对$\eta'$求导), 并带入$\eta'=0$即可.

@@ -16,19 +16,18 @@
 于是:
 \begin{equation}
   \begin{aligned}
-    (z-2i) & =\sqrt{-9i}
-             = 9[\mathrm{e}^{(-\frac{\pi}{2}+2k\pi)i}]^{\frac{1}{2}}\quad(k=0,1) \\
+    z-2i & =\sqrt{-9i}
+             = \left[9\mathrm{e}^{(-\frac{\pi}{2}+2k\pi)i}\right]^{\frac{1}{2}}\quad(k=0,1) \\
            & = 3\mathrm{e}^{(-\frac{\pi}{4}+k\pi)i}
-             = \pm (\frac{3}{2}\sqrt{2}-\frac{3}{2}\sqrt{2})i
+             = \pm \left(\frac{3}{2}\sqrt{2}-\frac{3}{2}\sqrt{2}i\right)
              \notag
-    \notag
   \end{aligned}
 \end{equation}
 故原方程的解集为:
 \begin{equation}
   \begin{aligned}
-    z_1=2i+ (\frac{3}{2}\sqrt{2}-\frac{3}{2}\sqrt{2})i= \frac{3}{2}\sqrt{2}+(2-\frac{3}{2}\sqrt{2})i\\
-    z_2=2i- (\frac{3}{2}\sqrt{2}-\frac{3}{2}\sqrt{2})i=-\frac{3}{2}\sqrt{2}+(2+\frac{3}{2}\sqrt{2})i
+    z_1=2i+ \left(\frac{3}{2}\sqrt{2}-\frac{3}{2}\sqrt{2}i\right)= \frac{3}{2}\sqrt{2}+\left(2-\frac{3}{2}\sqrt{2}\right)i\\
+    z_2=2i- \left(\frac{3}{2}\sqrt{2}-\frac{3}{2}\sqrt{2}i\right)=-\frac{3}{2}\sqrt{2}+\left(2+\frac{3}{2}\sqrt{2}\right)i
     \notag
   \end{aligned}
 \end{equation}
@@ -40,19 +39,19 @@
 
 \noindent 解:
 
-\noindent 显然$z=1$不是方程的解, 所以:
+\noindent 对方程两边取共轭, 得 $(1+z)^3=(1-z)^3$. 显然$z=1$不是方程的解, 所以:
 \begin{equation}
   \begin{aligned}
-    (\frac{1+z}{1-z})^3=1\;\; \Rightarrow\;\; \frac{1+z}{1-z}=\sqrt[3]{1} = (\mathrm{e}^{2k\pi i})^{\frac{1}{3}}=\mathrm{e}^{\frac{2k\pi }{3}i}
+    \left(\frac{1+z}{1-z}\right)^3=1\;\; \Rightarrow\;\; \frac{1+z}{1-z}=\sqrt[3]{1} = (\mathrm{e}^{2k\pi i})^{\frac{1}{3}}=\mathrm{e}^{\frac{2k\pi }{3}i}
     \quad(k=0,1,2)
     \notag
   \end{aligned}
 \end{equation}
-令$\displaystyle \mathrm{w}=\frac{1+z}{1-z}=\mathrm{e}^{\frac{2k \pi}{3}i}$
+令$\displaystyle w=\frac{1+z}{1-z}=\mathrm{e}^{\frac{2k \pi}{3}i}$ (显然 $w\neq -1$),
 
-\noindent 则 $ z=\frac{\mathrm{w}-1}{\mathrm{w}+1}=\frac{\mathrm{e}^{\frac{2k \pi}{3}i}-1}{\mathrm{e}^{\frac{2k \pi}{3}i}+1} =  
+\noindent 则 $ z=\frac{w-1}{w+1}=\frac{\mathrm{e}^{\frac{2k \pi}{3}i}-1}{\mathrm{e}^{\frac{2k \pi}{3}i}+1} =  
 \frac{ \mathrm{e}^{\frac{k \pi}{3}i} - \mathrm{e}^{-\frac{k \pi}{3}i} } {\mathrm{e}^{\frac{k \pi}{3}i} + \mathrm{e}^{-\frac{k \pi}{3}i}} 
-= i\tan{\frac{k\pi}{3}}\quad (k=0,1,2,\dots)$
+= i\tan{\frac{k\pi}{3}}\quad (k=0,1,2)$, 即 $z=0,\,\pm\sqrt{3}i$.
 
 \begin{equation}\textcolor[RGB]{153,76,0}{(3)}
     \begin{aligned}
